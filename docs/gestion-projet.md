@@ -1,7 +1,7 @@
 # Gestion de projet
 
-> **Statut** : brouillon v0.3 — à valider par l'équipe
-> **Dernière mise à jour** : 2026-11-18
+> **Statut** : brouillon v0.5 — à valider par l'équipe
+> **Dernière mise à jour** : 2026-11-27
 > **Légende** : `[FAIT]` vérifié et sourcé · `[HYPOTHÈSE]` raisonnement non vérifié · `[À VÉRIFIER]` plausible mais non confirmé
 > **Citations** : `[@ID, localisation]`, clés définies dans `docs/sources.bib`
 >
@@ -44,7 +44,7 @@ Liste **séquentielle** voulue par les encadrants [@S28]. Poids de 1 (léger) à
 | ID | Macro-tâche | Poids | POC intermédiaire / livrable partiel | Zone d'ombre |
 |---|---|---|---|---|
 | M0 | Cadrage : valider les documents du projet, envoyer les questions restantes aux tuteurs, confirmer dates et formations | 1 | Mail envoyé aux tuteurs ; docs validés | Délai de réponse des tuteurs |
-| M1 | Inventaire et calibration des robots (EXP-001) | 3 | **POC 1** : chaque robot calibré passe le test de base et le test avancé [@S04, ch. 3-4] | Nombre de robots, version de chacun, état, localisation (robots à domicile) |
+| M1 | Inventaire et calibration des robots (EXP-001) | 3 | **POC 1** : chaque robot calibré passe le test de base et le test avancé [@S04, ch. 3-4] | Robot n° 4 (Aïda) à compléter (électronique, état) ; calibration à refaire avec la RP2040 Connect (tremblements et mouvements saccadés signalés [@S03, §6.8]) ; mapping des broches à refaire `[À VÉRIFIER]` [@S03, §6.2] ; limites des couvercles différentes de `corrections.h` pour PINK A, ORANGE A et YELLOW A (zone 14) |
 | M2 | Prise en main du firmware Wi-Fi et du poste de contrôle (flash, `SPIDER_ID`, réseau, CLI) + test des hypothèses sur S06 (EXP-003) | 3 | **POC 2** : un robot piloté en Wi-Fi depuis l'ordinateur ; hypothèses de S06 testées | Réseau de la salle (clients isolés) [@S03, §9.2] ; connexion lente [@S03, §6.8] ; identifiants en dur [@S06, wifi.h l. 9-12] |
 | M3 | Mesure de référence (EXP-002) : 2 robots, même ordre, sans synchro | 3 | Livrable partiel : écart mesuré (référence sans recalage) | Méthode de mesure sans vision (cadence de la caméra) ; seuil jugé satisfaisant inconnu |
 | M4 | Choix techniques : ADR (reprise du code, architecture, communication, départ commun, format de chorégraphie), **schéma système**, **tableaux comparatifs** | 3 | Livrable partiel : ADR-001 à ADR-005, schéma système et tableaux comparatifs **rédigés le 17/11, à valider par le groupe** | Valeurs des tableaux à revérifier ; hypothèses des ADR à tester en M2 et M3 |
@@ -63,25 +63,26 @@ Liste **séquentielle** voulue par les encadrants [@S28]. Poids de 1 (léger) à
 
 | # | Zone d'ombre | Impact | Action | Pour quand |
 |---|---|---|---|---|
-| 1 | Nombre de robots et version électronique de chacun (seule la carte Nano RP2040 Connect est déclarée) | Taille du MVP, choix de communication | Inventaire (M1) | 22/11 |
-| 2 | Accès aux robots : dates, lieu, créneaux | Tout le planning | **Réglé le 18/11** : les robots sont à domicile. Reste à confirmer chez qui ils sont et comment les réunir pour les essais à plusieurs robots `[À VÉRIFIER]` (inventaire M1a) | 22/11 |
+| 1 | Nombre de robots et version électronique de chacun | Taille du MVP, choix de communication | **Réglé le 22/11 pour les robots 1 à 3** (inventaire M1a) : 4 robots au total ; robots 1 à 3 : carte mère d'origine avec une Arduino Nano RP2040 Connect ; le 4e a aussi une RP2040 Connect (déclaré). Robot n° 4 (Aïda) : YELLOW A, `SPIDER_ID` 9 et min/max relevés le 27/11 ; reste l'électronique et l'état `[À COMPLÉTER]` | 29/11 (proposition) |
+| 2 | Accès aux robots : dates, lieu, créneaux | Tout le planning | **Réglé en partie le 22/11** : robots à domicile (18/11) ; ORANGE A chez Eva, PINK A chez Rachel, FLUO GREEN B chez Clara, le 4e chez Aïda ; essais à plusieurs robots à l'école avec les 4 robots (déclaré). Reste à fixer les créneaux de réunion `[À VÉRIFIER]` | Avant les essais à plusieurs robots (M3, M5, M7) |
 | 3 | Niveau de synchronisation jugé satisfaisant | Objectifs O1 à O3 | **Réglé le 17/11** : synchronisé à l'œil, recalage sur le mouvement suivant | — |
 | 4 | Architecture centralisée acceptée ? | Conception | **Réglé le 17/11** : acceptée par les tuteurs (ADR-002) | — |
 | 5 | Date, heure et format de la soutenance | Slides, démonstrateur | **Date réglée le 18/11 : 16/12.** Heure, ordre de passage et format restent à demander aux tuteurs | 22/11 |
 | 6 | Modalité d'envoi de la vidéo et de l'archive (taille par mail) | Dernier jour | Question aux tuteurs | 29/11 |
 | 7 | Diffusion à tous les robots possible avec la bibliothèque Wi-Fi ? | Piste d'amélioration seulement | Plus nécessaire pour l'option A+ ; à regarder si la mesure montre un départ trop décalé | — |
 | 8 | Hypothèses sur S06 (`deep_sleep`, 60 ordres, rejeu après `DONE`, trajectoire jouée au démarrage) | Fiabilité de la base de code | EXP-003 | 29/11 |
-| 9 | Réseau : la salle isole-t-elle les appareils ? Faut-il un point d'accès à nous ? | Connexion des robots | Tester sur place ; prévoir un point d'accès [@S03, §9.2] | 29/11 |
-| 10 | Caméra disponible et sa cadence | Précision de la mesure | Inventaire du matériel de l'équipe | 22/11 |
+| 9 | Réseau : la salle isole-t-elle les appareils ? Faut-il un point d'accès à nous ? | Connexion des robots | Réseaux prévus (déclaré le 22/11) : box personnelle, réseau de l'école, partage de connexion d'un téléphone en secours. Tester l'isolation sur place [@S03, §9.2] | 29/11 |
+| 10 | Caméra disponible et sa cadence | Précision de la mesure | **Réglé en partie le 22/11** : la caméra permet 60 images par seconde (déclaré). Modèle, réglage et support à relever (issue #7) | 29/11 |
 | 11 | Formations spécifiques proposées par les tuteurs | Charge | **Réglé le 18/11** : ce sont les skill books (S04, S05 et le *Skillbook Arduino – Prise en main*) [@S28] | — |
 | 12 | Auteur de chaque fichier du code S06 à S08 (le rapport S03 attribue le Wi-Fi et l'API à Maxence Dupont, le Compute Module à Célian Crépin) | Crédits dans le rapport | **Réglé le 18/11** : tout le code fourni (S06 à S08) est de Célian Crépin et Maxence Dupont. La répartition fichier par fichier reste inconnue (non bloquant) | — |
 | 13 | Hypothèses de l'option A+ : « disponible » = répond à `/api/health` ; limite de 60 commandes cumulées | Recalage et chorégraphies longues | EXP-003 | 29/11 |
+| 14 | Valeurs min/max : les couvercles des boîtes diffèrent de `corrections.h` pour PINK A (11 servomoteurs sur 12), ORANGE A (2 sur 12) et YELLOW A (1 sur 12, L1 F min), pas pour FLUO GREEN B | Sécurité des servomoteurs [@S05, ex. 3 p. 22], calibration | **Décision du 22/11** : les valeurs des couvercles font référence ; à reporter dans `corrections.h` avant la calibration | 29/11 |
 
 ## 5. Planning par semaine (parallélisé)
 
 | Semaine | Charge | Objectif | Clara | Rachel | Eva | Aida |
 |---|---|---|---|---|---|---|
-| **S1** : mar 17 → dim 22/11 | Moyenne | Cadrer, inventorier, calibrer | Faire valider les documents par le groupe, committer, questions restantes aux tuteurs : heure, ordre de passage et format de la soutenance, modalité d'envoi de la vidéo et de l'archive (zones 5 et 6) | Inventaire des robots (nombre, carte, `SPIDER_ID`, min/max des boîtes) ; EXP-001 robot 1 | Appui calibration ; inventaire des figures disponibles [@S04, ch. 4-5] | Protocole de mesure (caméra, cadence, repère) ; lecture des chapitres calibration |
+| **S1** : mar 17 → dim 22/11 | Moyenne | Cadrer, inventorier, calibrer | Faire valider les documents par le groupe, committer, questions restantes aux tuteurs : heure, ordre de passage et format de la soutenance, modalité d'envoi de la vidéo et de l'archive (zones 5 et 6) | Inventaire des robots (nombre, carte, `SPIDER_ID`, min/max des boîtes), **fait le 22/11 pour les robots 1 à 3**, robot n° 4 à compléter ; EXP-001 robot 1 | Appui calibration ; inventaire des figures disponibles [@S04, ch. 4-5] | Protocole de mesure (caméra, cadence, repère) ; lecture des chapitres calibration |
 | **S2** : lun 23 → dim 29/11 | **Élevée** (dernière semaine pleine) | Robots calibrés, Wi-Fi, mesure de référence, début du départ commun | M2 (réseau, CLI, superviseur) ; début M5 ; squelette LaTeX par conversion de `docs/01` à `03` | M1 fin (tous les robots) ; flash du firmware Wi-Fi ; EXP-003 | Calibration avec Rachel ; format de script de chorégraphie ; début des tableaux comparatifs | **EXP-002** avec Clara |
 | **S3** : lun 30/11 → dim 06/12 | **Très légère : ≤ 2 h par personne**, travail de bureau, aucun robot obligatoire | Mettre au propre ce qui a été fait | Relire et ajuster les ADR et le schéma système après les premiers essais ; fiche EXP-003 avec Rachel | Fiches EXP-001 et EXP-003 ; section calibrations de `reproductibilite.md` | Revérifier les valeurs des tableaux comparatifs ; chorégraphie écrite (format de l'ADR-005, mode à blanc) | Fiche EXP-002 ; protocole de mesure de l'ADR-004 mis au propre |
 | **S4** : lun 07 → dim 13/12 | **Très élevée** (bouclage) | Lun-mer : robots. Jeu : gel du code. Jeu-dim : rapport, slides, vidéo, archive | M5 fini avec Rachel (lun-mar) ; intégration du rapport (jeu-sam) | M5 et M6 sur robots (lun-mer) ; archive et reproductibilité (jeu-ven) | M6 et M8 sur robots (lun-mer) ; slides (jeu-sam) | M7 mesures (mar-mer) ; vidéo de secours (jeu) ; chapitre résultats (ven-sam) |
@@ -89,7 +90,7 @@ Liste **séquentielle** voulue par les encadrants [@S28]. Poids de 1 (léger) à
 | **mar 15/12** | Marge (si l'équipe est disponible) | Répétition chronométrée de la soutenance ; aucun changement de code | Démo | Démo | Présentation | Vidéo de secours prête |
 | **mer 16/12** | Dernière séance | Soutenance (heure et format `[À VÉRIFIER]`) | Démo | Démo | Présentation | Vidéo de secours prête |
 
-Les robots sont à domicile (déclaré le 18/11) : les essais ne dépendent plus d'un créneau à l'école, mais les essais à plusieurs robots demandent de les réunir (zone d'ombre 2). **Option S3** : un créneau robots court (≤ 2 h), uniquement entre volontaires. Il ne doit pas devenir obligatoire.
+Les robots sont à domicile (déclaré le 18/11), un par membre (inventaire du 22/11) : les essais à un robot ne dépendent d'aucun créneau. Les essais à plusieurs robots se feront à l'école avec les 4 robots (déclaré le 22/11) ; les créneaux restent à fixer (zone d'ombre 2). **Option S3** : un créneau robots court (≤ 2 h), uniquement entre volontaires. Il ne doit pas devenir obligatoire.
 
 ## 6. Jalons et plan B
 
@@ -111,7 +112,7 @@ Les risques techniques sont dans `02-probleme-objectifs.md` §7. Risques supplé
 | Risque | Impact | Parade |
 |---|---|---|
 | La semaine légère du 30/11 reporte la charge sur S4 | Élevé | Viser J1 en S2 ; en S3, uniquement de la rédaction ; en S4, geler le code le jeudi |
-| Robots à domicile : les réunir pour les essais à plusieurs robots | Élevé | Fixer à l'avance des sessions communes pour M5 et M7 ; grouper les essais en S1, S2 et début de S4 |
+| Robots à domicile : les réunir pour les essais à plusieurs robots | Élevé | Essais à plusieurs robots à l'école (déclaré le 22/11) ; fixer à l'avance des sessions communes pour M5 et M7 ; grouper les essais en S1, S2 et début de S4 |
 | Une personne est un point de fragilité unique (Clara) | Moyen | Relais pour chaque tâche (§2) |
 | La démonstration en direct échoue | Moyen | Vidéo de secours terminée avant le jeudi 10/12 |
 | Fichiers trop gros pour un envoi par mail | Moyen | Demander la modalité aux tuteurs (zone 6) |
