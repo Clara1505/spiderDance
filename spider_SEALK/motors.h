@@ -50,6 +50,7 @@ class Motors{
          */
         void attachServo(const int pins[MOTORS_NUMBER]) {
             for (int i = 0; i < MOTORS_NUMBER; i++) {
+                last_written[i] = -1;
                 servos[i].attach(pins[i]);
                 #if (defined(ARDUINO_NANO_RP2040_CONNECT))                
                 delay(20);
@@ -97,7 +98,11 @@ class Motors{
 
             }*/
 
-            servos[index].write(angle);
+            int target = (int)angle;
+            if (target != last_written[index]) {
+                servos[index].write(target);
+                last_written[index] = target;
+            }
             //Serial.println(angle);
         }
 
@@ -109,6 +114,7 @@ class Motors{
           for (int j = 2; j >= 0; j--) {
             for (int i = 0; i < 4; i++) { //4 pattes
               servos[i*3 + j].write(servo_emergency[i*3 + j]);
+              last_written[i*3 + j] = servo_emergency[i*3 + j];
             }
             delay(300);
           }
@@ -119,6 +125,7 @@ class Motors{
           for (int j = 2; j >= 0; j--) {
             for (int i = 0; i < 4; i++) { //4 pattes
               servos[i*3 + j].write(servo_zero[i*3 + j]);
+              last_written[i*3 + j] = servo_zero[i*3 + j];
             }
             delay(300);
           }
@@ -127,6 +134,7 @@ class Motors{
     private:
         Servo servos[MOTORS_NUMBER];
         int servo_limit[MOTORS_NUMBER][2];
+        int last_written[MOTORS_NUMBER];
 
 
 };

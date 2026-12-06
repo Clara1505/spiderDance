@@ -254,10 +254,10 @@ const int limits[][2] = {
 /****** PINK A ******/
 #elif SPIDER_ID == 10
 static Vectorf corrections[] = {
-    { 92, 68, 33 },  // Leg R2 (front right) - HFT
-    { 98, 74, 30 },  // Leg R1 (back right) - HFT
-    { 98, 68, 47 },  // Leg L1 (front left) - HFT
-    { 107, 57, 39 }   // Leg L2 (back left) - HFT    
+    { 107.5, 70, 24 },  // Leg R2 (front right) - HFT
+    { 104.5, 56.5, 9 },  // Leg R1 (back right) - HFT
+    { 93.7, 82.6, 49.6 },  // Leg L1 (front left) - HFT
+    { 114.4, 63.7, 39.7 }   // Leg L2 (back left) - HFT    
 };
 
 const int limits[][2] = {

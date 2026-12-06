@@ -93,15 +93,19 @@ void setup() {
 #if CALIBRATION
 //Serial.println(F("CALIBRATION"));
 void loop() {
+  static bool sent = false;
   Serial.println(F("BARE_VERSION_USED"));
-  Vectorf target = default_position;
-  Vectorf offset = { 0, 0, model.z_offset };
-  target += offset;
-  for (uint8_t i = 0; i < 4; i++) {
-    legController.addPosition({ Order::POS, i, 10000, target });
-    legController.addPosition({ Order::WAIT });
+  if (!sent) {
+    Vectorf target = default_position;
+    Vectorf offset = { 0, 0, model.z_offset };
+    target += offset;
+    for (uint8_t i = 0; i < 4; i++) {
+      legController.addPosition({ Order::POS, i, 10000, target });
+      legController.addPosition({ Order::WAIT });
+    }
+    legController.process_orders();
+    sent = true;
   }
-  legController.process_orders();
   delay(1000);
 }
 #elif BUILDING
