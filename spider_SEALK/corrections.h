@@ -16,7 +16,7 @@
 //#define SPIDER_ID 1   // PURPLE A
 //#define SPIDER_ID 2   // FLUO GREEN A
 //#define SPIDER_ID 3   // WHITE A
-#define SPIDER_ID 4  // ORANGE A
+//#define SPIDER_ID 4  // ORANGE A
 //#define SPIDER_ID 5   // CYAN B
 
 //#define SPIDER_ID 6   // GRAY A
@@ -354,10 +354,10 @@ const int limits[][2] = {
 /****** FLUO GREEN B ******/
 #elif SPIDER_ID == 15
 static Vectorf corrections[] = {
-    { 101, 68, 28 },   // Leg R2 (front right) - HFT
-    { 102, 70, 37 },   // Leg R1 (back right) - HFT
-    { 101, 78, 24 },   // Leg L1 (front left) - HFT
-    { 104, 91, 33 }   // Leg L2 (back left) - HFT
+    { 100, 66, 30 },   // Leg R2 (front right) - HFT
+    { 99, 73, 40 },    // Leg R1 (back right) - HFT
+    { 102, 79, 30 },   // Leg L1 (front left) - HFT
+    { 98, 85, 40 }     // Leg L2 (back left) - HFT
 };
 
 const int limits[][2] = {

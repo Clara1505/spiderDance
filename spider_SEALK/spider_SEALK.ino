@@ -5,7 +5,7 @@
 /********************************************** 
  *** SET THE VERSION OF SEALK YOU ARE USING ***
  **********************************************/
- #define SEALK STANDALONE
+ #define SEALK WIFI
 /**********************************************/
 
 #include <Arduino.h>
