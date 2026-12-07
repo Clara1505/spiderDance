@@ -1,7 +1,7 @@
 # Reproductibilité
 
-> **Statut** : squelette v0.4 — à compléter au fil des essais, à valider par l'équipe
-> **Dernière mise à jour** : 2026-11-27
+> **Statut** : squelette v0.5 — à compléter au fil des essais, à valider par l'équipe
+> **Dernière mise à jour** : 2026-12-07
 > **Légende** : `[FAIT]` vérifié et sourcé · `[HYPOTHÈSE]` raisonnement non vérifié · `[À VÉRIFIER]` plausible mais non confirmé · `[À COMPLÉTER]` information à fournir après les essais
 > **Citations** : `[@ID, localisation]`, clés définies dans `docs/sources.bib`
 
@@ -31,7 +31,7 @@ Un tableau par robot, rempli pendant EXP-001 (calibration [@S04, ch. 3 p. 13-14]
 
 | `SPIDER_ID` | Nom / couleur | Carte | Valeurs min/max des servomoteurs (couvercle de la boîte) | Corrections (R2, R1, L1, L2) | Test de base | Test avancé |
 |---|---|---|---|---|---|---|
-| 10 | PINK A (boîte KSPR02) | Arduino Nano RP2040 Connect | R2 : H 50-175, F 5-135, T 55-175 ; R1 : H 5-130, F 50-175, T 5-125 ; L1 : H 5-125, F 55-175, T 10-140 ; L2 : H 55-175, F 5-135, T 40-170 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| 10 | PINK A (boîte KSPR02) | Arduino Nano RP2040 Connect | R2 : H 50-175, F 5-135, T 55-175 ; R1 : H 5-130, F 50-175, T 5-125 ; L1 : H 5-125, F 55-175, T 10-140 ; L2 : H 55-175, F 5-135, T 40-170 | R2 {107.5, 70, 24} ; R1 {104.5, 56.5, 9} ; L1 {98.8, 84.1, 49.8} ; L2 {114.4, 63.7, 39.7} | Réussi (2026-12-07) | Réussi (2026-12-07) |
 | 4 | ORANGE A (boîte KSPR12) | Arduino Nano RP2040 Connect | R2 : H 45-165, F 10-125, T 60-170 ; R1 : H 20-130, F 50-170, T 5-120 ; L1 : H 5-115, F 60-175, T 10-135 ; L2 : H 50-170, F 10-130, T 55-170 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 | 15 | FLUO GREEN B (boîte KSPR270) | Arduino Nano RP2040 Connect | R2 : H 55-175, F 0-145, T 55-170 ; R1 : H 5-125, F 40-175, T 5-130 ; L1 : H 5-130, F 50-175, T 10-130 ; L2 : H 50-170, F 5-125, T 35-160 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 | 9 | YELLOW A | Arduino Nano RP2040 Connect (déclaré) | R2 : H 50-175, F 5-125, T 35-155 ; R1 : H 15-105, F 55-175, T 15-125 ; L1 : H 25-110, F 40-155, T 15-135 ; L2 : H 40-170, F 15-120, T 55-155 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
@@ -42,6 +42,17 @@ min/max viennent des couvercles des boîtes [@S05, ex. 3 p. 22] ; dernier contr�
 ORANGE A (L1 F, L2 H min) et YELLOW A (L1 F min), pas pour FLUO GREEN B [@S06, corrections.h l. 138-156, 236-249, 254-272, 349-367]. Décision
 d'équipe du 2026-11-22 : les valeurs des couvercles font référence.
 
+**PINK A (EXP-001)** : corrections tirées de la moyenne de deux mesures avec corrections neutres, puis ajustées
+pour L1 et L2 d'après la vérification (méthode décrite dans EXP-001, non prévue par [@S04]). Vérification finale
+par rapport à (100, 70, 42), tolérance ± 5 mm [@S04, ch. 3 p. 14] :
+
+| Patte | Mesure (x, y, z) | Résultat |
+|---|---|---|
+| R1 | 100, 73, 41 | Dans la tolérance |
+| L1 | 104, 72, 38 | Dans la tolérance |
+| L2 | 107, 63, 41 (mesure précédente : 104, 67, 41) | À la limite : écart du même ordre que la précision de mesure |
+| R2 | 93, 75, 25 | Hors tolérance : le fémur devrait dépasser sa limite basse (5°) ; écart accepté par les tuteurs (2026-12-06) |
+
 ## 3. Logiciel : ce qui est repris, modifié ou écrit par nous
 
 Classement exigé par la décision de reprise du code (ADR-001). Les lignes « à déterminer » se remplissent au
@@ -49,8 +60,13 @@ fur et à mesure.
 
 | Élément | Source | Statut | Modification prévue | Référence |
 |---|---|---|---|---|
-| Firmware du robot (mouvements, calibration, trajectoire) | [@S06] | Repris ; modifications `[À DÉTERMINER]` | Éventuelle remise à zéro de `traj_length` si l'hypothèse se confirme | ADR-003, EXP-003 |
-| Serveur Wi-Fi / HTTP du robot | [@S06, wifi.cpp, wifi.h] | Repris et **modifié** | Erreur 400 pour une commande inconnue ; port défini à un seul endroit ; identifiants sortis du code ; réponse après exécution si le premier test échoue | ADR-003 |
+| Firmware du robot (mouvements, calibration, trajectoire) | [@S06] | Repris et **modifié** | Fait : voir les lignes suivantes. Prévu : éventuelle remise à zéro de `traj_length` si l'hypothèse se confirme | ADR-003, EXP-001, EXP-003 |
+| `spider_SEALK.ino` | [@S06, spider_SEALK.ino] | Repris et **modifié** | Mode `STANDALONE` pour la calibration ; mapping des broches de [@S05, ch. 1 p. 8] (vérifié servo par servo) ; en calibration, pose envoyée une seule fois au lieu de chaque seconde (stabilise les pattes) | EXP-001 |
+| `motors.h` | [@S06, motors.h] | Repris et **modifié** | Un angle n'est envoyé au servomoteur que s'il a changé | EXP-001 |
+| `corrections.h` | [@S06, corrections.h] | Repris et **modifié** | Limites des couvercles (PINK A, ORANGE A, YELLOW A) ; corrections de PINK A ; erreur de compilation si aucun `SPIDER_ID` n'est choisi | EXP-001 |
+| `trajectory.cpp` | [@S06, trajectory.cpp] | Repris et **modifié** | Séquence du test de base [@S04, ch. 4 p. 15] ; test avancé en local | EXP-001 |
+| `outils/test_mapping/test_mapping.ino` | — | **Écrit par nous** | Fait bouger un servomoteur à la fois pour vérifier le câblage, dans les limites du robot choisi | EXP-001 |
+| Serveur Wi-Fi / HTTP du robot | [@S06, wifi.cpp, wifi.h] | Repris et **modifié** | Fait : identifiants sortis du code (`secrets.h` local, modèle `secrets_exemple.h`). Prévu : erreur 400 pour une commande inconnue ; port défini à un seul endroit ; réponse après exécution si le premier test échoue | ADR-003 |
 | Superviseur multi-robots | [@S07] | Repris | `[À DÉTERMINER]` | ADR-002 |
 | Client en ligne de commande | [@S08] | Repris | `[À DÉTERMINER]` | — |
 | Envoi parallèle et recalage avant chaque mouvement | — | **Écrit par nous** | — | ADR-002 |
@@ -76,9 +92,9 @@ dans le code : la répartition fichier par fichier reste inconnue (non bloquant)
 
 | # | Étape | Commande / action | Résultat attendu | Statut |
 |---|---|---|---|---|
-| 1 | Installer l'environnement de programmation | `[À COMPLÉTER]` | | |
-| 2 | Calibrer un robot (par `SPIDER_ID`) | Voir [@S04, ch. 3 p. 13-14] | Pointes de pattes à ± 5 mm | |
-| 3 | Créer le fichier local d'identifiants Wi-Fi (non versionné) | `[À COMPLÉTER]` | Robot connecté au réseau | |
+| 1 | Installer l'environnement de programmation | Arduino IDE, carte « Arduino Nano RP2040 Connect » ; câble USB **de données** (un câble de charge seule empêche la détection de la carte, constaté le 2026-11-27) | Carte visible dans Outils → Port | Fait (PINK A) |
+| 2 | Calibrer un robot (par `SPIDER_ID`) | `docs/guide-calibration.md`, d'après [@S04, ch. 3 p. 13-14] | Pointes de pattes à ± 5 mm | Fait (PINK A) |
+| 3 | Créer le fichier local d'identifiants Wi-Fi (non versionné) | Copier `spider_SEALK/secrets_exemple.h` en `secrets.h` et le remplir | Robot connecté au réseau | |
 | 4 | Téléverser le firmware (robot éteint) | `[À COMPLÉTER]` | | |
 | 5 | Lancer le poste de contrôle | `[À COMPLÉTER]` | `GET /api/health` répond | |
 | 6 | Jouer une chorégraphie en mode à blanc | `[À COMPLÉTER]` | Étapes affichées sans envoi | |
@@ -89,8 +105,8 @@ dans le code : la répartition fichier par fichier reste inconnue (non bloquant)
 
 | Composant | Version utilisée | Statut |
 |---|---|---|
-| Arduino IDE / cœur de carte | `[À COMPLÉTER]` | |
-| Bibliothèques (WiFiNINA, ArduinoQueue…) | `[À COMPLÉTER]` | |
+| Arduino IDE / cœur de carte | Arduino IDE 2.3.11 (capture du 2026-11-27) ; cœur « Arduino Mbed OS Nano Boards » `[À COMPLÉTER : version]` | |
+| Bibliothèques (WiFiNINA, ArduinoQueue…) | ArduinoQueue fournie dans `lib/` [@S06] ; Servo `[À VÉRIFIER : fournie par le cœur ou installée]` ; WiFiNINA `[À COMPLÉTER]` | |
 | Python | `[À COMPLÉTER]` (S07 : Python 3.11 [@S07, backend/Dockerfile]) | |
 | Docker / Docker Compose | `[À COMPLÉTER]` | |
 | Navigateur, outil de lecture vidéo image par image | `[À COMPLÉTER]` | |
@@ -99,7 +115,7 @@ dans le code : la répartition fichier par fichier reste inconnue (non bloquant)
 
 | Fichier | Contenu | Dans le dépôt |
 |---|---|---|
-| Identifiants Wi-Fi du firmware | SSID, mot de passe, nom d'hôte | Valeurs **factices** seulement |
+| Identifiants Wi-Fi du firmware | SSID, mot de passe, nom d'hôte, dans `spider_SEALK/secrets.h` (ignoré par git, règle `secrets.*`) | Modèle `secrets_exemple.h` avec valeurs **factices** seulement |
 | Adresses et ports des robots | Une adresse par `SPIDER_ID` | Modèle avec valeurs factices seulement |
 | Fichier `.env` du superviseur | Réglages du backend | Modèle `.env.example` seulement |
 

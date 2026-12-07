@@ -9,8 +9,8 @@
     Comment both to get back to normal behavior
 */
 //#define BUILDING 1
-#define CALIBRATION 1
-#define VERIFY 1
+//#define CALIBRATION 1
+//#define VERIFY 1
 
 //#define SPIDER_ID 0   // CYAN A
 //#define SPIDER_ID 1   // PURPLE A
@@ -23,7 +23,7 @@
 //#define SPIDER_ID 7   // PINK B
 //#define SPIDER_ID 8   // RED A
 //#define SPIDER_ID 9   // YELLOW A
-#define SPIDER_ID 10    // PINK A
+//#define SPIDER_ID 10    // PINK A
 
 // #define SPIDER_ID 11  // FOREST GREEN A
 //#define SPIDER_ID 12   // YELLOW B
@@ -31,6 +31,10 @@
 //#define SPIDER_ID 14  // MULTICOLOR A
 //#define SPIDER_ID 15  // FLUO GREEN B
 //#define SPIDER_ID 16  // CYAN D
+
+#ifndef SPIDER_ID
+#error "Choisir le SPIDER_ID du robot dans corrections.h"
+#endif
 
 // ----------------------- DO NOT TOUCH ---------------
 
@@ -256,7 +260,7 @@ const int limits[][2] = {
 static Vectorf corrections[] = {
     { 107.5, 70, 24 },  // Leg R2 (front right) - HFT
     { 104.5, 56.5, 9 },  // Leg R1 (back right) - HFT
-    { 93.7, 82.6, 49.6 },  // Leg L1 (front left) - HFT
+    { 98.8, 84.1, 49.8 },  // Leg L1 (front left) - HFT
     { 114.4, 63.7, 39.7 }   // Leg L2 (back left) - HFT    
 };
 

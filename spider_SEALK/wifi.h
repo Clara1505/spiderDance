@@ -6,10 +6,11 @@
 #include <WiFiNINA.h>
 #include "trajectory.h"
 
-#define WIFI_SSID "spider-net"
-#define WIFI_PASS "12345678"
-
-#define HOSTNAME "SEALK-cyan"
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#include "secrets.h"
+#endif
 
 #define WIFI_PORT 2021
 
