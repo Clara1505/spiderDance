@@ -16,7 +16,7 @@
 //#define SPIDER_ID 1   // PURPLE A
 //#define SPIDER_ID 2   // FLUO GREEN A
 //#define SPIDER_ID 3   // WHITE A
-//#define SPIDER_ID 4  // ORANGE A
+#define SPIDER_ID 4  // ORANGE A
 //#define SPIDER_ID 5   // CYAN B
 
 //#define SPIDER_ID 6   // GRAY A
@@ -56,10 +56,10 @@ static Vectorf corrections[] =
 
 // default
 const int limits[][2] = {
-  {0, 180}, {0, 180}, {0, 180}, // R2 H{rear, front} F{up, down} T{down, up}
-  {0, 180}, {0, 180}, {0, 180}, // R1 H{rear, front} F{down, up} T{up, down}
-  {0, 180}, {0, 180}, {0, 180}, // L1 H{front, rear} F{down, up} T{up, down}
-  {0, 180}, {0, 180}, {0, 180}, // L2 H{front, rear} F{up, down} T{down, up}
+  {45, 165}, {10, 125}, {60, 170}, // R2 H{rear, front} F{up, down} T{down, up}
+  {20, 130}, {50, 170}, {5, 120},  // R1 H{rear, front} F{down, up} T{up, down}
+  {5, 115}, {60, 175}, {10, 135},  // L1 H{front, rear} F{down, up} T{up, down}
+  {50, 170}, {10, 130}, {55, 170}, // L2 H{front, rear} F{up, down} T{down, up}
 };
 /****************************************************************/
 /****************************************************************/
@@ -141,11 +141,12 @@ const int limits[][2] = {
 
 /****** ORANGE A ******/
 #elif SPIDER_ID == 4
+// Iteration 5 (2026-12-07) : moyenne de 5 estimations (formules d'angle de kinematics.cpp). A reverifier a +/- 5 mm
 static Vectorf corrections[] = {
-    { 85, 82, 31 },   // Leg R2 (front right) - HFT
-    { 78, 86, 22 },   // Leg R1 (back right) - HFT
-    { 101, 74, 45 },   // Leg L1 (front left) - HFT
-    { 90, 82, 47 }   // Leg L2 (back left) - HFT
+    { 76.5, 75, 36 },   // Leg R2 (front right) - HFT
+    { 78.5, 71, 26 },   // Leg R1 (back right) - HFT
+    { 88.5, 72.5, 27 },   // Leg L1 (front left) - HFT
+    { 81, 76, 40 }    // Leg L2 (back left) - HFT
 };
 
 const int limits[][2] = {
