@@ -29,6 +29,19 @@ enum:uint8_t{SIT, STAND, FORWARD, BACKWARD, TURN_LEFT, TURN_RIGHT,  SAY_HELLO, C
      uint16_t movement_speed;     
 };
 
+/*
+ * SpiderDance : dernière mesure de durée d'une commande.
+ * Remplie par Body::process, lue par la route Wi-Fi GET /api/timing.
+ */
+struct MoveTiming {
+    uint32_t seq;       // incrémenté à chaque commande terminée
+    uint8_t  type;      // Path::type de la commande
+    uint8_t  n;         // nombre de répétitions
+    uint32_t move_ms;   // durée des mouvements (sans le delay(300) final)
+    uint32_t total_ms;  // durée totale, delay(300) compris
+};
+inline MoveTiming lastTiming = {0, 0, 0, 0, 0};
+
 class Trajectory {
     public:
 
@@ -44,6 +57,16 @@ class Trajectory {
          */
         void reset() {
             cur_index = 0;
+        };
+
+        /*
+         * SpiderDance : vide la trajectoire une fois qu'elle a été jouée.
+         * Sans ça, traj_length n'est jamais remis à zéro et addTraj ignore
+         * toute commande au-delà de TRAJ_MAX_LENGTH entrées cumulées.
+         */
+        void clear() {
+            cur_index = 0;
+            traj_length = 0;
         };
 
 
