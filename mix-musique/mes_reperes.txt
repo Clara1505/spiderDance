@@ -1,0 +1,3 @@
+robots1 16.73
+robots2 20.96
+robots3 25.10

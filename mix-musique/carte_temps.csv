@@ -1,0 +1,233 @@
+temps;mesure;temps_dans_mesure;debut_s;section;bpm
+1;1;1;0.0;Kraftwerk - The Robots;115.8
+2;1;2;0.518;Kraftwerk - The Robots;115.8
+3;1;3;1.036;Kraftwerk - The Robots;115.8
+4;1;4;1.554;Kraftwerk - The Robots;115.8
+5;2;1;2.073;Kraftwerk - The Robots;115.8
+6;2;2;2.591;Kraftwerk - The Robots;115.8
+7;2;3;3.109;Kraftwerk - The Robots;115.8
+8;2;4;3.627;Kraftwerk - The Robots;115.8
+9;3;1;4.145;Kraftwerk - The Robots;115.8
+10;3;2;4.663;Kraftwerk - The Robots;115.8
+11;3;3;5.181;Kraftwerk - The Robots;115.8
+12;3;4;5.699;Kraftwerk - The Robots;115.8
+13;4;1;6.218;Kraftwerk - The Robots;115.8
+14;4;2;6.736;Kraftwerk - The Robots;115.8
+15;4;3;7.254;Kraftwerk - The Robots;115.8
+16;4;4;7.772;Kraftwerk - The Robots;115.8
+17;5;1;8.29;Kraftwerk - The Robots;115.8
+18;5;2;8.808;Kraftwerk - The Robots;115.8
+19;5;3;9.326;Kraftwerk - The Robots;115.8
+20;5;4;9.845;Kraftwerk - The Robots;115.8
+21;6;1;10.363;Kraftwerk - The Robots;115.8
+22;6;2;10.881;Kraftwerk - The Robots;115.8
+23;6;3;11.399;Kraftwerk - The Robots;115.8
+24;6;4;11.917;Kraftwerk - The Robots;115.8
+25;7;1;12.435;Kraftwerk - The Robots;115.8
+26;7;2;12.953;Kraftwerk - The Robots;115.8
+27;7;3;13.472;Kraftwerk - The Robots;115.8
+28;7;4;13.99;Kraftwerk - The Robots;115.8
+29;8;1;14.508;Kraftwerk - The Robots;115.8
+30;8;2;15.026;Kraftwerk - The Robots;115.8
+31;8;3;15.544;Kraftwerk - The Robots;115.8
+32;8;4;16.062;Kraftwerk - The Robots;115.8
+33;9;1;16.58;Kraftwerk - The Robots;115.8
+34;9;2;17.098;Kraftwerk - The Robots;115.8
+35;9;3;17.617;Kraftwerk - The Robots;115.8
+36;9;4;18.135;Kraftwerk - The Robots;115.8
+37;10;1;18.653;Kraftwerk - The Robots;115.8
+38;10;2;19.171;Kraftwerk - The Robots;115.8
+39;10;3;19.689;Kraftwerk - The Robots;115.8
+40;10;4;20.207;Kraftwerk - The Robots;115.8
+41;11;1;20.725;Kraftwerk - The Robots;115.8
+42;11;2;21.244;Kraftwerk - The Robots;115.8
+43;11;3;21.762;Kraftwerk - The Robots;115.8
+44;11;4;22.28;Kraftwerk - The Robots;115.8
+45;12;1;22.798;Kraftwerk - The Robots;115.8
+46;12;2;23.316;Kraftwerk - The Robots;115.8
+47;12;3;23.834;Kraftwerk - The Robots;115.8
+48;12;4;24.352;Kraftwerk - The Robots;115.8
+49;13;1;24.87;Kraftwerk - The Robots;115.8
+50;13;2;25.389;Kraftwerk - The Robots;115.8
+51;13;3;25.907;Kraftwerk - The Robots;115.8
+52;13;4;26.425;Kraftwerk - The Robots;115.8
+53;14;1;26.943;Kraftwerk - The Robots;115.8
+54;14;2;27.461;Kraftwerk - The Robots;115.8
+55;14;3;27.979;Kraftwerk - The Robots;115.8
+56;14;4;28.497;Kraftwerk - The Robots;115.8
+57;15;1;29.016;Kraftwerk - The Robots;115.8
+58;15;2;29.534;Kraftwerk - The Robots;115.8
+59;15;3;30.052;Kraftwerk - The Robots;115.8
+60;15;4;30.57;Kraftwerk - The Robots;115.8
+61;16;1;31.088;Kraftwerk - The Robots;115.8
+62;16;2;31.606;Kraftwerk - The Robots;115.8
+63;16;3;32.124;Kraftwerk - The Robots;115.8
+64;16;4;32.642;Kraftwerk - The Robots;115.8
+65;17;1;33.161;Daft Punk - Around the World;122
+66;17;2;33.652;Daft Punk - Around the World;122
+67;17;3;34.144;Daft Punk - Around the World;122
+68;17;4;34.636;Daft Punk - Around the World;122
+69;18;1;35.128;Daft Punk - Around the World;122
+70;18;2;35.62;Daft Punk - Around the World;122
+71;18;3;36.111;Daft Punk - Around the World;122
+72;18;4;36.603;Daft Punk - Around the World;122
+73;19;1;37.095;Daft Punk - Around the World;122
+74;19;2;37.587;Daft Punk - Around the World;122
+75;19;3;38.079;Daft Punk - Around the World;122
+76;19;4;38.57;Daft Punk - Around the World;122
+77;20;1;39.062;Daft Punk - Around the World;122
+78;20;2;39.554;Daft Punk - Around the World;122
+79;20;3;40.046;Daft Punk - Around the World;122
+80;20;4;40.538;Daft Punk - Around the World;122
+81;21;1;41.029;Daft Punk - Around the World;122
+82;21;2;41.521;Daft Punk - Around the World;122
+83;21;3;42.013;Daft Punk - Around the World;122
+84;21;4;42.505;Daft Punk - Around the World;122
+85;22;1;42.997;Daft Punk - Around the World;122
+86;22;2;43.488;Daft Punk - Around the World;122
+87;22;3;43.98;Daft Punk - Around the World;122
+88;22;4;44.472;Daft Punk - Around the World;122
+89;23;1;44.964;Daft Punk - Around the World;122
+90;23;2;45.456;Daft Punk - Around the World;122
+91;23;3;45.948;Daft Punk - Around the World;122
+92;23;4;46.439;Daft Punk - Around the World;122
+93;24;1;46.931;Daft Punk - Around the World;122
+94;24;2;47.423;Daft Punk - Around the World;122
+95;24;3;47.915;Daft Punk - Around the World;122
+96;24;4;48.407;Daft Punk - Around the World;122
+97;25;1;48.898;Los del Rio - Macarena;102.5
+98;25;2;49.484;Los del Rio - Macarena;102.5
+99;25;3;50.069;Los del Rio - Macarena;102.5
+100;25;4;50.654;Los del Rio - Macarena;102.5
+101;26;1;51.24;Los del Rio - Macarena;102.5
+102;26;2;51.825;Los del Rio - Macarena;102.5
+103;26;3;52.411;Los del Rio - Macarena;102.5
+104;26;4;52.996;Los del Rio - Macarena;102.5
+105;27;1;53.581;Los del Rio - Macarena;102.5
+106;27;2;54.167;Los del Rio - Macarena;102.5
+107;27;3;54.752;Los del Rio - Macarena;102.5
+108;27;4;55.337;Los del Rio - Macarena;102.5
+109;28;1;55.923;Los del Rio - Macarena;102.5
+110;28;2;56.508;Los del Rio - Macarena;102.5
+111;28;3;57.093;Los del Rio - Macarena;102.5
+112;28;4;57.679;Los del Rio - Macarena;102.5
+113;29;1;58.264;Los del Rio - Macarena;102.5
+114;29;2;58.85;Los del Rio - Macarena;102.5
+115;29;3;59.435;Los del Rio - Macarena;102.5
+116;29;4;60.02;Los del Rio - Macarena;102.5
+117;30;1;60.606;Los del Rio - Macarena;102.5
+118;30;2;61.191;Los del Rio - Macarena;102.5
+119;30;3;61.776;Los del Rio - Macarena;102.5
+120;30;4;62.362;Los del Rio - Macarena;102.5
+121;31;1;62.947;Los del Rio - Macarena;102.5
+122;31;2;63.532;Los del Rio - Macarena;102.5
+123;31;3;64.118;Los del Rio - Macarena;102.5
+124;31;4;64.703;Los del Rio - Macarena;102.5
+125;32;1;65.289;Los del Rio - Macarena;102.5
+126;32;2;65.874;Los del Rio - Macarena;102.5
+127;32;3;66.459;Los del Rio - Macarena;102.5
+128;32;4;67.045;Los del Rio - Macarena;102.5
+129;33;1;67.63;PSY - Gangnam Style;132.0
+130;33;2;68.085;PSY - Gangnam Style;132.0
+131;33;3;68.539;PSY - Gangnam Style;132.0
+132;33;4;68.994;PSY - Gangnam Style;132.0
+133;34;1;69.448;PSY - Gangnam Style;132.0
+134;34;2;69.903;PSY - Gangnam Style;132.0
+135;34;3;70.357;PSY - Gangnam Style;132.0
+136;34;4;70.812;PSY - Gangnam Style;132.0
+137;35;1;71.266;PSY - Gangnam Style;132.0
+138;35;2;71.721;PSY - Gangnam Style;132.0
+139;35;3;72.175;PSY - Gangnam Style;132.0
+140;35;4;72.63;PSY - Gangnam Style;132.0
+141;36;1;73.085;PSY - Gangnam Style;132.0
+142;36;2;73.539;PSY - Gangnam Style;132.0
+143;36;3;73.994;PSY - Gangnam Style;132.0
+144;36;4;74.448;PSY - Gangnam Style;132.0
+145;37;1;74.903;PSY - Gangnam Style;132.0
+146;37;2;75.357;PSY - Gangnam Style;132.0
+147;37;3;75.812;PSY - Gangnam Style;132.0
+148;37;4;76.266;PSY - Gangnam Style;132.0
+149;38;1;76.721;PSY - Gangnam Style;132.0
+150;38;2;77.175;PSY - Gangnam Style;132.0
+151;38;3;77.63;PSY - Gangnam Style;132.0
+152;38;4;78.085;PSY - Gangnam Style;132.0
+153;39;1;78.539;PSY - Gangnam Style;132.0
+154;39;2;78.994;PSY - Gangnam Style;132.0
+155;39;3;79.448;PSY - Gangnam Style;132.0
+156;39;4;79.903;PSY - Gangnam Style;132.0
+157;40;1;80.357;PSY - Gangnam Style;132.0
+158;40;2;80.812;PSY - Gangnam Style;132.0
+159;40;3;81.266;PSY - Gangnam Style;132.0
+160;40;4;81.721;PSY - Gangnam Style;132.0
+161;41;1;82.175;PSY - Gangnam Style;132.0
+162;41;2;82.63;PSY - Gangnam Style;132.0
+163;41;3;83.085;PSY - Gangnam Style;132.0
+164;41;4;83.539;PSY - Gangnam Style;132.0
+165;42;1;83.994;PSY - Gangnam Style;132.0
+166;42;2;84.448;PSY - Gangnam Style;132.0
+167;42;3;84.903;PSY - Gangnam Style;132.0
+168;42;4;85.357;PSY - Gangnam Style;132.0
+169;43;1;85.812;Michael Jackson - Thriller;117.5
+170;43;2;86.322;Michael Jackson - Thriller;117.5
+171;43;3;86.833;Michael Jackson - Thriller;117.5
+172;43;4;87.344;Michael Jackson - Thriller;117.5
+173;44;1;87.854;Michael Jackson - Thriller;117.5
+174;44;2;88.365;Michael Jackson - Thriller;117.5
+175;44;3;88.876;Michael Jackson - Thriller;117.5
+176;44;4;89.386;Michael Jackson - Thriller;117.5
+177;45;1;89.897;Michael Jackson - Thriller;117.5
+178;45;2;90.408;Michael Jackson - Thriller;117.5
+179;45;3;90.918;Michael Jackson - Thriller;117.5
+180;45;4;91.429;Michael Jackson - Thriller;117.5
+181;46;1;91.94;Michael Jackson - Thriller;117.5
+182;46;2;92.45;Michael Jackson - Thriller;117.5
+183;46;3;92.961;Michael Jackson - Thriller;117.5
+184;46;4;93.471;Michael Jackson - Thriller;117.5
+185;47;1;93.982;Michael Jackson - Thriller;117.5
+186;47;2;94.493;Michael Jackson - Thriller;117.5
+187;47;3;95.003;Michael Jackson - Thriller;117.5
+188;47;4;95.514;Michael Jackson - Thriller;117.5
+189;48;1;96.025;Michael Jackson - Thriller;117.5
+190;48;2;96.535;Michael Jackson - Thriller;117.5
+191;48;3;97.046;Michael Jackson - Thriller;117.5
+192;48;4;97.557;Michael Jackson - Thriller;117.5
+193;49;1;98.067;Michael Jackson - Thriller;117.5
+194;49;2;98.578;Michael Jackson - Thriller;117.5
+195;49;3;99.088;Michael Jackson - Thriller;117.5
+196;49;4;99.599;Michael Jackson - Thriller;117.5
+197;50;1;100.11;Michael Jackson - Thriller;117.5
+198;50;2;100.62;Michael Jackson - Thriller;117.5
+199;50;3;101.131;Michael Jackson - Thriller;117.5
+200;50;4;101.642;Michael Jackson - Thriller;117.5
+201;51;1;102.152;Michael Jackson - Thriller;117.5
+202;51;2;102.663;Michael Jackson - Thriller;117.5
+203;51;3;103.174;Michael Jackson - Thriller;117.5
+204;51;4;103.684;Michael Jackson - Thriller;117.5
+205;52;1;104.195;Michael Jackson - Thriller;117.5
+206;52;2;104.705;Michael Jackson - Thriller;117.5
+207;52;3;105.216;Michael Jackson - Thriller;117.5
+208;52;4;105.727;Michael Jackson - Thriller;117.5
+209;53;1;106.237;Michael Jackson - Thriller;117.5
+210;53;2;106.748;Michael Jackson - Thriller;117.5
+211;53;3;107.259;Michael Jackson - Thriller;117.5
+212;53;4;107.769;Michael Jackson - Thriller;117.5
+213;54;1;108.28;Michael Jackson - Thriller;117.5
+214;54;2;108.791;Michael Jackson - Thriller;117.5
+215;54;3;109.301;Michael Jackson - Thriller;117.5
+216;54;4;109.812;Michael Jackson - Thriller;117.5
+217;55;1;110.322;Michael Jackson - Thriller;117.5
+218;55;2;110.833;Michael Jackson - Thriller;117.5
+219;55;3;111.344;Michael Jackson - Thriller;117.5
+220;55;4;111.854;Michael Jackson - Thriller;117.5
+221;56;1;112.365;Michael Jackson - Thriller;117.5
+222;56;2;112.876;Michael Jackson - Thriller;117.5
+223;56;3;113.386;Michael Jackson - Thriller;117.5
+224;56;4;113.897;Michael Jackson - Thriller;117.5
+225;57;1;114.408;Michael Jackson - Thriller;117.5
+226;57;2;114.918;Michael Jackson - Thriller;117.5
+227;57;3;115.429;Michael Jackson - Thriller;117.5
+228;57;4;115.94;Michael Jackson - Thriller;117.5
+229;58;1;116.45;Michael Jackson - Thriller;117.5
+230;58;2;116.961;Michael Jackson - Thriller;117.5
+231;58;3;117.471;Michael Jackson - Thriller;117.5
+232;58;4;117.982;Michael Jackson - Thriller;117.5
