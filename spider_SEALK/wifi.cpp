@@ -46,6 +46,33 @@ void Wifi::init() {
 }
 
 bool Wifi::process(Trajectory& traj) {
+  // SpiderDance : reconnexion automatique si le Wi-Fi a décroché.
+  // Le firmware d'origine ne se connecte qu'au démarrage (Wifi::init) :
+  // une coupure laissait le robot hors ligne jusqu'au redémarrage.
+  static unsigned long lastCheck = 0;
+  if (millis() - lastCheck > 2000) {
+    lastCheck = millis();
+    if (WiFi.status() != WL_CONNECTED) {
+      Serial.println("WiFi perdu, reconnexion...");
+      WiFi.disconnect();
+      int status = WL_IDLE_STATUS;
+      int tentatives = 0;
+      while (status != WL_CONNECTED && tentatives < 6) {
+        status = WiFi.begin(WIFI_SSID, WIFI_PASS);
+        delay(5000);
+        tentatives++;
+      }
+      if (status == WL_CONNECTED) {
+        server.begin();
+        Serial.print("WiFi reconnecte, IP: ");
+        Serial.println(WiFi.localIP());
+      } else {
+        Serial.println("Reconnexion echouee, nouvel essai plus tard");
+      }
+      return true;
+    }
+  }
+
   WiFiClient client = server.available();
   if (!client) {
     return true;
@@ -100,6 +127,17 @@ bool Wifi::handleRequestLine(const String& requestLine, WiFiClient& client, Traj
     return true;
   }
 
+  // SpiderDance : durée de la dernière commande terminée
+  if (fullPath == "/api/timing") {
+    sendJson(client, 200,
+      "{\"ok\":true,\"seq\":" + String(lastTiming.seq) +
+      ",\"type\":" + String(lastTiming.type) +
+      ",\"n\":" + String(lastTiming.n) +
+      ",\"move_ms\":" + String(lastTiming.move_ms) +
+      ",\"total_ms\":" + String(lastTiming.total_ms) + "}");
+    return true;
+  }
+
   if (fullPath.startsWith("/api/command")) {
     int qIndex = fullPath.indexOf('?');
     String query = (qIndex >= 0) ? fullPath.substring(qIndex + 1) : "";
@@ -111,6 +149,11 @@ bool Wifi::handleRequestLine(const String& requestLine, WiFiClient& client, Traj
       sendJson(client, 400, "{\"ok\":false,\"error\":\"missing_cmd\"}");
       return true;
     }
+
+    // SpiderDance : quand on arrive ici, body.process a déjà joué toute la
+    // trajectoire précédente (loop() est séquentielle). On la vide pour que
+    // le tampon de TRAJ_MAX_LENGTH entrées ne se remplisse jamais.
+    traj.clear();
 
     bool keepRunning = executeCommand(cmd, n, traj);
 

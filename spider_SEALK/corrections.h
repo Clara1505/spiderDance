@@ -29,7 +29,7 @@
 //#define SPIDER_ID 12   // YELLOW B
 //#define SPIDER_ID 13  // CYAN C
 //#define SPIDER_ID 14  // MULTICOLOR A
-//#define SPIDER_ID 15  // FLUO GREEN B
+#define SPIDER_ID 15  // FLUO GREEN B
 //#define SPIDER_ID 16  // CYAN D
 
 #ifndef SPIDER_ID
