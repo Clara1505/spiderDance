@@ -55,7 +55,10 @@ class Body {
         void process(Trajectory& traj) {
             Path next;
             while (traj.getNext(next)) {
+                unsigned long t_entry = millis();
+                unsigned long move_ms = 0;
                 for (int i = 0; i < next.number; ++i) {
+                    unsigned long t_move = millis();
                     switch (next.type) {
                         case Path::SIT:
                             motionController.sit(next.first_pose_duration);
@@ -128,8 +131,16 @@ class Body {
                             break;                                                       
                     };
                     legController.process_orders();
+                    move_ms += millis() - t_move;
                 }
                 delay(300);
+
+                // SpiderDance : mémorise la durée, lisible par GET /api/timing
+                lastTiming.type = next.type;
+                lastTiming.n = next.number;
+                lastTiming.move_ms = move_ms;
+                lastTiming.total_ms = millis() - t_entry;
+                lastTiming.seq++;
             }
         }
 
