@@ -2,55 +2,65 @@ temps;robots;commande;n;commentaire
 # PLACEMENT : vert à gauche, rose au centre, orange à droite (vus du public), face au public
 # ===== KRAFTWERK - The Robots (temps 1 à 64, 115,8 BPM) =====
 1;tous;FORWARD;1;les 3 avancent ensemble
+6;tous;TAP_LEG;1;
 9;tous;BACKWARD;1;et reculent
-17;tous;FLEX;1;
-21;tous;FLEX;1;
-25;tous;TAP_LEG;1;
-29;tous;APPLAUD_SYM;1;
-33;vert;SAY_HELLO;1;We are the robots 1 (canon)
+14;tous;TAP_LEG;1;
+17;tous;FLEX;2;
+21;tous;FLEX;2;
+25;tous;TAP_LEG;2;
+29;tous;APPLAUD_SYM;2;
+33;vert;SAY_HELLO;1;We are the robots 1 (canon qui s'accumule)
 41;rose;SAY_HELLO;1;We are the robots 2
+41;vert;FLEX;3;vert répond pendant que rose salue
+45;vert;TAP_LEG;2;
 49;orange;SAY_HELLO;1;We are the robots 3
-57;tous;APPLAUD_SYM;1;les 3 ensemble
-61;tous;FLEX;1;transition rewind
+49;vert+rose;FLEX;3;vert et rose répondent pendant que orange salue
+53;vert+rose;TAP_LEG;2;
+57;tous;APPLAUD_SYM;2;les 3 ensemble
+61;tous;FLEX;2;transition rewind
 # ===== DAFT PUNK - Around the World (temps 65 à 96, 122 BPM) =====
 65;vert;CRAB_LEFT;1;MIROIR : les côtés s'écartent
 65;orange;CRAB_RIGHT;1;
 65;rose;SAY_HELLO;1;le centre salue
+71;tous;FLEX;1;
 73;vert;CRAB_RIGHT;1;MIROIR : les côtés se resserrent
 73;orange;CRAB_LEFT;1;
 73;rose;SAY_HELLO;1;
+79;tous;FLEX;1;
 81;vert;APPLAUD_WAVE;1;VAGUE de gauche à droite, 1 temps d'écart
 82;rose;APPLAUD_WAVE;1;
 83;orange;APPLAUD_WAVE;1;
 86;tous;FLEX;1;
 88;tous;FLEX;1;
-90;tous;TAP_LEG;1;
-93;tous;FLEX;1;transition rewind
+90;tous;TAP_LEG;2;
+93;tous;FLEX;2;transition rewind
 # ===== MACARENA (temps 97 à 128, 102,5 BPM : 1 pas = 1 mesure pile) =====
 97;tous;FORWARD;1;
 101;tous;BACKWARD;1;
 105;vert;CRAB_LEFT;1;MIROIR : les côtés s'écartent
 105;orange;CRAB_RIGHT;1;
-105;rose;APPLAUD_SYM;1;
+105;rose;APPLAUD_SYM;3;
 109;vert;CRAB_RIGHT;1;MIROIR : les côtés se resserrent
 109;orange;CRAB_LEFT;1;
-109;rose;APPLAUD_SYM;1;
+109;rose;APPLAUD_SYM;3;
 113;tous;RAVE;1;les 3 ensemble jusqu'à la fin du morceau
-125;tous;FLEX;1;transition rewind
+125;tous;FLEX;2;transition rewind
 # ===== GANGNAM STYLE (temps 129 à 168, 132 BPM) =====
 129;tous;TAP_LEG;1;le galop : 4 tapes de patte
 131;tous;TAP_LEG;1;
 133;tous;TAP_LEG;1;
 135;tous;TAP_LEG;1;
 137;tous;CRAB_LEFT;1;
+143;tous;FLEX;1;
 145;tous;CRAB_RIGHT;1;
+151;tous;FLEX;1;
 153;vert;FLEX;1;VAGUE de gauche à droite
 154;rose;FLEX;1;
 155;orange;FLEX;1;
 157;tous;APPLAUD_SYM;1;
 159;tous;APPLAUD_SYM;1;
-161;tous;TAP_LEG;1;
-165;tous;FLEX;1;transition frein
+161;tous;TAP_LEG;2;
+165;tous;FLEX;2;transition frein
 # ===== THRILLER (temps 169 à 232, 117,5 BPM) =====
 169;tous;FORWARD;1;la marche des zombies
 174;tous;APPLAUD_SYM;1;
@@ -59,8 +69,10 @@ temps;robots;commande;n;commentaire
 184;vert;SAY_HELLO;1;CANON
 186;rose;SAY_HELLO;1;
 188;orange;SAY_HELLO;1;
+190;vert;FLEX;1;écho du canon
+191;rose;FLEX;1;
 193;tous;BACKWARD;1;retour en arrière
-198;tous;FLEX;1;
+198;tous;FLEX;2;
 201;tous;BACKWARD;1;
 206;tous;FLEX;1;
 208;vert;APPLAUD_WAVE;1;VAGUE de gauche à droite
