@@ -76,6 +76,7 @@ void setup() {
 #if SEALK == WIFI 
   Serial.println(F("WIFI_USED"));
   Wifi::init();
+  Wifi::enableBackgroundPolling(trajectory);
   trajectory.setup();
   trajectory.stand(0);
 #elif SEALK == RADIO

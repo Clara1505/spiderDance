@@ -41,6 +41,7 @@ struct MoveTiming {
     uint32_t total_ms;  // durée totale, delay(300) compris
 };
 inline MoveTiming lastTiming = {0, 0, 0, 0, 0};
+inline volatile bool robotBusy = false;
 
 class Trajectory {
     public:
@@ -68,6 +69,14 @@ class Trajectory {
             cur_index = 0;
             traj_length = 0;
         };
+
+        short pending() const {
+            return traj_length - cur_index;
+        }
+
+        bool isFull() const {
+            return traj_length >= TRAJ_MAX_LENGTH;
+        }
 
 
 

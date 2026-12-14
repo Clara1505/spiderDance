@@ -17,6 +17,30 @@ struct Order {
 
 extern Motors motorsController;
 
+#define IDLE_HOOK_PERIOD_MS 20
+
+inline void (*idleHook)() = nullptr;
+
+inline void runIdleHook() {
+  static unsigned long last = 0;
+  static bool running = false;
+  if (idleHook == nullptr || running || millis() - last < IDLE_HOOK_PERIOD_MS) {
+    return;
+  }
+  running = true;
+  last = millis();
+  idleHook();
+  running = false;
+}
+
+inline void idleDelay(unsigned long ms) {
+  unsigned long start = millis();
+  while (millis() - start < ms) {
+    runIdleHook();
+    delay(1);
+  }
+}
+
 class LegController {
   public:
 
@@ -52,6 +76,7 @@ class LegController {
         while (!execute_orders(micros() - mtime)) {
           mtime = micros();
           delayMicroseconds(500);
+          runIdleHook();
         }
       }
 

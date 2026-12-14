@@ -1,4 +1,5 @@
 #include "wifi.h"
+#include "legcontroller.h"
 
 #if defined(ARDUINO_NANO_RP2040_CONNECT)
 
@@ -69,25 +70,43 @@ bool Wifi::process(Trajectory& traj) {
       } else {
         Serial.println("Reconnexion echouee, nouvel essai plus tard");
       }
-      return true;
+      return !stopRequested;
     }
   }
 
+  poll(traj);
+  return !stopRequested;
+}
+
+void Wifi::enableBackgroundPolling(Trajectory& traj) {
+  backgroundTraj = &traj;
+  idleHook = backgroundPoll;
+}
+
+void Wifi::backgroundPoll() {
+  if (backgroundTraj != nullptr) {
+    poll(*backgroundTraj);
+  }
+}
+
+void Wifi::poll(Trajectory& traj) {
   WiFiClient client = server.available();
   if (!client) {
-    return true;
+    return;
   }
 
   String requestLine = "";
   unsigned long start = millis();
 
-  while (client.connected() && millis() - start < 1000) {
+  while (client.connected() && millis() - start < 100) {
     while (client.available()) {
       char c = client.read();
 
       if (c == '\n') {
         if (requestLine.length() > 0) {
-          bool keepRunning = handleRequestLine(requestLine, client, traj);
+          if (!handleRequestLine(requestLine, client, traj)) {
+            stopRequested = true;
+          }
 
           while (client.available()) {
             client.read();
@@ -95,7 +114,7 @@ bool Wifi::process(Trajectory& traj) {
 
           delay(2);
           client.stop();
-          return keepRunning;
+          return;
         }
       } else if (c != '\r') {
         requestLine += c;
@@ -104,7 +123,6 @@ bool Wifi::process(Trajectory& traj) {
   }
 
   client.stop();
-  return true;
 }
 
 bool Wifi::handleRequestLine(const String& requestLine, WiFiClient& client, Trajectory& traj) {
@@ -124,6 +142,14 @@ bool Wifi::handleRequestLine(const String& requestLine, WiFiClient& client, Traj
 
   if (fullPath == "/api/health") {
     sendJson(client, 200, "{\"ok\":true,\"status\":\"up\"}");
+    return true;
+  }
+
+  if (fullPath == "/api/status") {
+    sendJson(client, 200,
+      "{\"ok\":true,\"busy\":" + String(robotBusy ? "true" : "false") +
+      ",\"pending\":" + String(traj.pending()) +
+      ",\"seq\":" + String(lastTiming.seq) + "}");
     return true;
   }
 
@@ -150,10 +176,14 @@ bool Wifi::handleRequestLine(const String& requestLine, WiFiClient& client, Traj
       return true;
     }
 
-    // SpiderDance : quand on arrive ici, body.process a déjà joué toute la
-    // trajectoire précédente (loop() est séquentielle). On la vide pour que
-    // le tampon de TRAJ_MAX_LENGTH entrées ne se remplisse jamais.
-    traj.clear();
+    if (traj.pending() == 0) {
+      traj.clear();
+    }
+
+    if (traj.isFull()) {
+      sendJson(client, 503, "{\"ok\":false,\"error\":\"queue_full\"}");
+      return true;
+    }
 
     bool keepRunning = executeCommand(cmd, n, traj);
 
@@ -162,7 +192,8 @@ bool Wifi::handleRequestLine(const String& requestLine, WiFiClient& client, Traj
       return false;
     }
 
-    sendJson(client, 200, "{\"ok\":true,\"cmd\":\"" + cmd + "\",\"n\":" + String(n) + "}");
+    sendJson(client, 200, "{\"ok\":true,\"cmd\":\"" + cmd + "\",\"n\":" + String(n) +
+      ",\"pending\":" + String(traj.pending()) + "}");
     return keepRunning;
   }
 

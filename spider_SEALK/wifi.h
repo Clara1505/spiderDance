@@ -18,9 +18,15 @@ class Wifi {
 public:
   static void init();
   static bool process(Trajectory &traj);
+  static void enableBackgroundPolling(Trajectory &traj);
 
 private:
   inline static WiFiServer server = WiFiServer(WIFI_PORT);
+  inline static Trajectory* backgroundTraj = nullptr;
+  inline static bool stopRequested = false;
+
+  static void poll(Trajectory& traj);
+  static void backgroundPoll();
 
   static bool handleRequestLine(const String& requestLine, WiFiClient& client, Trajectory& traj);
   static bool executeCommand(const String& cmd, int n, Trajectory& traj);

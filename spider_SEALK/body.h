@@ -55,6 +55,7 @@ class Body {
         void process(Trajectory& traj) {
             Path next;
             while (traj.getNext(next)) {
+                robotBusy = true;
                 unsigned long t_entry = millis();
                 unsigned long move_ms = 0;
                 for (int i = 0; i < next.number; ++i) {
@@ -133,7 +134,8 @@ class Body {
                     legController.process_orders();
                     move_ms += millis() - t_move;
                 }
-                delay(300);
+                idleDelay(300);
+                robotBusy = false;
 
                 // SpiderDance : mémorise la durée, lisible par GET /api/timing
                 lastTiming.type = next.type;
