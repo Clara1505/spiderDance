@@ -27,6 +27,8 @@ Options utiles :
   --depuis 33        commence au temps 33 (la musique démarre à cet endroit) : pour répéter
                      un passage. Les robots doivent être dans la bonne position de départ.
   --sans-musique     n'envoie que les commandes (si la musique est lancée à part).
+  --ignorer-absents  joue seulement les lignes des robots donnés (ex. tester le vert seul :
+                     --robot vert=IP --ignorer-absents).
 
 Le journal de chaque envoi (instant prévu, instant réel, réponse) est écrit dans
 journal_choregraphie_<heure>.csv : il sert pour la fiche EXP et le rapport.
@@ -63,6 +65,7 @@ DUREES_MS = {
 }
 ESTIMEES = {"STAND", "WINGS", "SHURIKEN", "SKATER", "ZOUK"}
 PAUSE_FIN_MS = 300   # delay(300) après chaque commande (S06 body.h)
+IGNORER_ABSENTS = False
 MARGE_MS = 100       # marge de sécurité Wi-Fi entre deux mouvements d'un même robot
 
 
@@ -88,6 +91,10 @@ def lire_choregraphie(chemin, noms_robots):
                 sys.exit(f"choregraphie.csv ligne {num} : temps ou n invalide")
             cible = l["robots"].strip().lower()
             robots = list(noms_robots) if cible == "tous" else [r.strip() for r in cible.split("+")]
+            if IGNORER_ABSENTS:
+                robots = [r for r in robots if r in noms_robots]
+                if not robots:
+                    continue
             evenements.append({"ligne": num, "temps": temps, "robots": robots,
                                "commande": l["commande"].strip().upper(), "n": n,
                                "commentaire": (l.get("commentaire") or "").strip()})
@@ -162,7 +169,11 @@ def main():
     p.add_argument("--verifier", action="store_true", help="contrôle seulement, puis quitte")
     p.add_argument("--a-blanc", action="store_true", help="musique + affichage, sans robots")
     p.add_argument("--sans-musique", action="store_true")
+    p.add_argument("--ignorer-absents", action="store_true",
+                   help="joue seulement les lignes des robots donnés avec --robot (test d'un robot seul)")
     args = p.parse_args()
+    global IGNORER_ABSENTS
+    IGNORER_ABSENTS = args.ignorer_absents
 
     robots = {}
     for r in args.robot:
@@ -211,22 +222,45 @@ def main():
 
     journal = []
     verrou = threading.Lock()
+    hors_ligne = {nom: False for nom in noms}
+    # Un fil d'envoi PAR robot : un robot qui ne répond plus ne retarde jamais les autres.
+    fils = {nom: ThreadPoolExecutor(max_workers=1) for nom in noms}
+
+    def noter(nom, cmd, n, prevu, envoi, reponse, statut):
+        with verrou:
+            journal.append([nom, cmd, n, round(prevu, 3), round(envoi, 3),
+                            round(reponse, 3) if reponse is not None else "", statut])
+
+    def surveiller(nom):
+        """Robot perdu : on l'interroge chaque seconde jusqu'à ce qu'il revienne."""
+        while hors_ligne[nom] and not fin.is_set():
+            try:
+                sessions[nom].get(f"http://{robots[nom]}:{args.port}/api/health", timeout=(0.5, 1))
+                hors_ligne[nom] = False
+                print(f"    ✓ {nom} est revenu ({time.perf_counter() - t0:.1f} s) : il reprend au mouvement suivant")
+            except requests.RequestException:
+                time.sleep(1)
 
     def envoyer(nom, cmd, n, prevu):
         envoi = time.perf_counter() - t0
+        if hors_ligne[nom]:
+            noter(nom, cmd, n, prevu, envoi, None, "ignoré (robot hors ligne)")
+            return
         try:
+            # connexion : 0,5 s max ; réponse : 3 s max
             r = sessions[nom].get(f"http://{robots[nom]}:{args.port}/api/command",
-                                  params={"cmd": cmd, "n": n}, timeout=3)
+                                  params={"cmd": cmd, "n": n}, timeout=(0.5, 3))
             statut = str(r.status_code)
         except requests.RequestException as exc:
             statut = f"erreur {exc.__class__.__name__}"
         reponse = time.perf_counter() - t0
-        with verrou:
-            journal.append([nom, cmd, n, round(prevu, 3), round(envoi, 3), round(reponse, 3), statut])
-        if statut != "200":
-            print(f"    ✗ {nom} {cmd} : {statut}")
+        noter(nom, cmd, n, prevu, envoi, reponse, statut)
+        if statut != "200" and not hors_ligne[nom]:
+            hors_ligne[nom] = True
+            print(f"    ✗ {nom} ne répond plus ({statut}) : ses mouvements sont sautés en attendant son retour")
+            threading.Thread(target=surveiller, args=(nom,), daemon=True).start()
 
-    pool = ThreadPoolExecutor(max_workers=max(3, len(noms)))
+    fin = threading.Event()
     lecteur = None
     pre_roll = min(1.0, t_depart)   # 1 s de musique avant le temps de départ (avec --depuis)
     if not args.sans_musique:
@@ -245,15 +279,18 @@ def main():
                   + (f" x{e['n']}" if e["n"] > 1 else "") + (f"   // {e['commentaire']}" if e["commentaire"] else ""))
             if not args.a_blanc:
                 for nom in e["robots"]:
-                    pool.submit(envoyer, nom, e["commande"], e["n"], instant)
-        pool.shutdown(wait=True)
+                    fils[nom].submit(envoyer, nom, e["commande"], e["n"], instant)
+        for f in fils.values():
+            f.shutdown(wait=True)
         if lecteur:
             lecteur.wait()
     except KeyboardInterrupt:
         print("\nArrêt demandé.")
         if lecteur:
             lecteur.terminate()
-        pool.shutdown(wait=False, cancel_futures=True)
+        for f in fils.values():
+            f.shutdown(wait=False, cancel_futures=True)
+    fin.set()
 
     if journal:
         nom_journal = f"journal_choregraphie_{time.strftime('%H%M%S')}.csv"
