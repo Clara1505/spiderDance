@@ -1,7 +1,16 @@
 # ADR-004 — Méthode de mesure de la synchronisation (sans vision par ordinateur)
 
-**Date** : 2026-11-17
-**Statut** : Proposé (à valider par l'équipe)
+**Date** : 2026-11-17 ; mis à jour le 2026-12-14
+**Statut** : Accepté, **modifié en pratique** (voir l'encadré ci-dessous)
+
+> **Ce qui a été fait (2026-12-14).** Les chiffres de synchronisation viennent des **journaux horodatés de
+> l'ordinateur** (instant d'envoi et de réponse de chaque ordre, EXP-004) : avec notre firmware, le robot
+> répond dès qu'il reçoit l'ordre, donc l'écart des réponses donne l'écart de réception. La **vidéo en plan
+> fixe** (iPhone 17 Pro, 30 images/s après envoi) nous a permis de mieux voir si les robots partaient
+> ensemble ; un petit outil (`spider_SEALK/outils/mesure_video.py`) aide à la relire, ses valeurs sont
+> indicatives. Non fait : la mesure de référence « sans recalage » (EXP-002 prévue), la double lecture à
+> la main, le repère LUMOS / NOX. Aucune vision par ordinateur dans le système.
+
 **Citations** : `[@ID, localisation]`, clés définies dans `docs/sources.bib`
 **Légende** : `[FAIT]` vérifié et sourcé · `[HYPOTHÈSE]` raisonnement non vérifié · `[À VÉRIFIER]` plausible mais non confirmé · `[À DÉFINIR]` valeur à fixer par l'équipe
 

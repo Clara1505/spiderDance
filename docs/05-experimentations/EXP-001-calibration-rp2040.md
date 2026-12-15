@@ -1,6 +1,6 @@
 # EXP-001 — Calibration des robots avec l'Arduino Nano RP2040 Connect
 
-**Date** : du 2026-11-27 au 2026-12-07
+**Date** : du 2026-11-27 au 2026-12-09
 
 **Robot(s) / SPIDER_ID** : PINK A (10), ORANGE A (4), FLUO GREEN B (15). YELLOW A (9) : pas encore calibré.
 
@@ -17,7 +17,7 @@
 
 ### Logiciel
 
-- Arduino IDE 2.3.11, carte « Arduino Nano RP2040 Connect ». Version du cœur [À COMPLÉTER].
+- Arduino IDE 2.3.11, carte « Arduino Nano RP2040 Connect ». Cœur « Arduino Mbed OS Nano Boards » 4.6.0 ; bibliothèques WiFiNINA 2.1.1, Servo 1.3.0, Arduino_SpiNINA 0.0.2 (relevé dans le journal de compilation du poste d'Eva). Versions des autres postes [À VÉRIFIER].
 - Firmware de l'an dernier [@S06], modifié (détail dans docs/reproductibilite.md §3) :
   - spider_SEALK.ino : mode STANDALONE ; mapping des broches de [@S05, ch. 1 p. 8] ; en calibration, pose envoyée une seule fois ;
   - motors.h : un angle n'est envoyé au servomoteur que s'il a changé ;
@@ -68,6 +68,8 @@ Tests (2026-12-07) :
 
 Corrections dans le dépôt (commit du 2026-12-07) : R2 {76.5, 75, 36} ; R1 {78.5, 71, 26} ; L1 {88.5, 72.5, 27} ; L2 {81, 76, 40}. Commentaire associé : « itération 5, moyenne de 5 estimations, à revérifier à ± 5 mm ».
 
+Méthode de mesure (Eva) : x et y lus sur la mire, z à la règle, sans équerre. Point de la patte mesuré et délai avant mesure : non notés. C'est un écart au protocole (étape 2), qui prévoit une équerre.
+
 Particularité du déroulé : la calibration d'ORANGE A a d'abord été faite par essais successifs (quatre jeux de corrections testés et mesurés en mode VERIFY), avant que le guide de calibration ne soit appliqué (corrections neutres). Une seule série en corrections neutres a été mesurée, au lieu de deux : la moyenne de deux séries du protocole n'a donc pas été faite. Les corrections finales viennent d'une moyenne de 5 estimations calculées avec les formules du code [@S06, kinematics.cpp], à partir des mesures ci-dessous.
 
 Mesures en corrections neutres (x, y, z en mm), série unique :
@@ -90,16 +92,18 @@ Vérifications (x, y, z en mm ; cible 100, 70, 42), dans l'ordre chronologique :
 
 Itération 6 (2026-12-07), non vérifiée : R2 {75.5, 75.5, 37} ; R1 {78.5, 70, 25.5} ; L1 {87, 73, 26.5} ; L2 inchangée. Écart de 1 à 2 mm avec l'itération 5, donc sans effet mesurable au regard de la précision de la mesure.
 
-Wi-Fi : robot téléversé en mode WIFI avec un point d'accès iPhone. Connexion non établie au dernier contrôle (message « Connecting to WiFi », pas d'adresse IP affichée) [À COMPLÉTER].
+Wi-Fi : robot téléversé en mode WIFI avec le partage de connexion d'un iPhone. Le 2026-12-09 à 14 h 20, le moniteur série restait sur « Connecting to WiFi ». Après activation de l'option « Maximiser la compatibilité » du partage de connexion (2,4 GHz), première connexion réussie le même jour entre 14 h 50 et 15 h 28 : `GET /api/health` répond, SIT, STAND et FORWARD sont acceptés. [HYPOTHÈSE] Le module Wi-Fi de la carte ne se connecte qu'en 2,4 GHz [À VÉRIFIER dans la documentation du module u-blox NINA-W102].
 
-Tests de base et avancé : [À COMPLÉTER], non faits à ce jour.
+Alimentation (2026-12-09) : tremblements plus forts avec des piles peu chargées, réduits après recharge.
+
+Tests de base et avancé [@S04, ch. 4 p. 15-16] : faits (date non notée). D'après Eva, le robot « a bien tenu » et était « un peu décalé » à la fin ; la dérive n'a pas été chiffrée et le support (plots ou sol) n'est pas noté.
 
 ### FLUO GREEN B (SPIDER_ID 15) — Clara
 
 Corrections dans le dépôt (commit du 2026-12-07) : R2 {100, 66, 30} ; R1 {99, 73, 40} ; L1 {102, 79, 30} ; L2 {98, 85, 40}. Ce sont les mesures de la série 2 ci-dessous, relevées en corrections neutres (CALIBRATION actif, VERIFY commenté), et non une vérification.
 Limites min/max : valeurs du couvercle de la boîte, identiques à celles de corrections.h (inventaire du 2026-11-22), non modifiées.
 
-Méthode de mesure : [À COMPLÉTER : équerre ou règle, point de la patte mesuré, délai de stabilisation]. Écarts au protocole : les corrections finales sont la série 2 seule, et non la moyenne des deux séries ; le test de câblage (test_mapping.ino) n'est pas documenté pour ce robot [À COMPLÉTER].
+Méthode de mesure : [À COMPLÉTER par Clara : équerre ou règle, point de la patte mesuré, délai de stabilisation ; Aïda ne s'en souvient pas]. Écarts au protocole : les corrections finales sont la série 2 seule, et non la moyenne des deux séries ; le test de câblage (test_mapping.ino) n'est pas documenté pour ce robot [À COMPLÉTER].
 
 Mesures en corrections neutres (x, y, z en mm) :
 
@@ -121,7 +125,9 @@ Vérifications (x, y, z en mm ; cible 100, 70, 42) :
 Tests (2026-12-07) :
 
 - Trajectoire du dépôt (branche dev, démo « JPO DANCE » : mouvements de base et avancés, avec d'autres nombres de répétitions que dans [@S04, ch. 4 p. 15-16]) : fonctionne (déclaré par Clara). Le test de base de [@S04] tel quel n'a pas été joué.
-- Sur les plots ou au sol ; tremblements ou à-coups ; dérive en marche : [À COMPLÉTER].
+- Sur les plots ou au sol ; tremblements ou à-coups ; dérive en marche : [À COMPLÉTER par Clara].
+- Alimentation : le vert se fige ou redémarre en plein mouvement avec une batterie faible (observé les 12 et
+  13/12 par Aïda, EXP-003).
 
 ## Analyse
 
@@ -173,7 +179,7 @@ Le servomoteur et la carte ne sont pas en cause : la cause est dans le firmware,
 
 PINK A : calibrée avec réserves. R1 et L1 dans la tolérance, L2 à la limite (écart du même ordre que la précision de mesure), R2 hors tolérance mais acceptée par les tuteurs. Tests de base et avancé réussis.
 
-ORANGE A : calibration non concluante à ce stade. L2 dans la tolérance, R1 presque (2 mm au-delà sur y), R2 et L1 hors tolérance (8 mm sur x). Tests de base et avancé non faits.
+ORANGE A : calibré avec réserves. L2 dans la tolérance, R1 presque (2 mm au-delà sur y), R2 et L1 hors tolérance (8 mm sur x), avec une seule série en corrections neutres et une mesure sans équerre. Tests de base et avancé faits : le robot tient, avec une petite dérive non chiffrée. Il a joué la chorégraphie complète du 14/12 sans ordre perdu (EXP-004).
 
 FLUO GREEN B : ± 5 mm non atteint sur les quatre pattes (écart maximal de 8 mm après vérification, z à −7 mm sur R2 et R1). Le résultat est reproductible après redémarrage (0 à 6 mm). La trajectoire du dépôt est jouée sans problème déclaré. Décision à prendre avec Rachel et les tuteurs : accepter les écarts ou tester un autre cran [@S04, ch. 3 p. 14].
 
@@ -181,12 +187,13 @@ YELLOW A : non commencé.
 
 ## Suite
 
-- ORANGE A : mesurer une deuxième série en corrections neutres, vérifier l'itération 6, de préférence à deux personnes, puis jouer les tests de base et avancé ; terminer la connexion Wi-Fi.
+- ORANGE A : si le temps le permet, mesurer une deuxième série en corrections neutres avec l'équerre et vérifier l'itération 6, de préférence à deux personnes ; chiffrer la dérive du test de base.
 - YELLOW A : calibration complète.
 - FLUO GREEN B : jouer le test de base de [@S04, ch. 4 p. 15-16] tel quel au sol, relever dérive et tremblements, puis décider avec les tuteurs ; relever z avec une méthode plus fine que 5 mm.
 - À-coups : vérifier s'ils apparaissent pendant la danse. Piste possible : une autre bibliothèque de servomoteurs pour le RP2040 [HYPOTHÈSE].
 - R2 de PINK A : remonter le palonnier d'un cran [@S04, ch. 3 p. 14] seulement si l'écart gêne la chorégraphie.
 - Mesure : une méthode plus précise que l'équerre réduirait le besoin d'ajustements successifs.
+- Wi-Fi : avec un partage de connexion iPhone, activer « Maximiser la compatibilité » avant de téléverser (à reporter dans docs/reproductibilite.md).
 
 ## Sources
 

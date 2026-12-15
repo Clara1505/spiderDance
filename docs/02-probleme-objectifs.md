@@ -1,7 +1,7 @@
 # 02 — Problématique et objectifs
 
 > **Statut** : brouillon v0.5 — à valider par l'équipe
-> **Dernière mise à jour** : 2026-11-18
+> **Dernière mise à jour** : 2026-12-14 (O2 et O3 reformulés après l'ADR-006 ; démarche, périmètre et risques mis à jour)
 > **Légende** : `[FAIT]` vérifié et sourcé · `[HYPOTHÈSE]` raisonnement non vérifié · `[À VÉRIFIER]` plausible mais non confirmé · `[À DÉFINIR]` valeur à fixer par l'équipe
 > **Citations** : `[@ID, localisation]`, clés définies dans `docs/sources.bib`
 
@@ -58,8 +58,8 @@ documentée.
 | ID | Objectif | Critère de réussite | Moyen de preuve |
 |---|---|---|---|
 | O1 | **Communication** : chaque ordre envoyé par l'ordinateur est reçu **et exécuté** par le robot visé. | 100 % des ordres exécutés sur `[À DÉFINIR]` chorégraphies complètes consécutives. Taux = ordres exécutés / ordres envoyés. | Vidéo et/ou journaux, fiche EXP |
-| O2 | **Départ commun et recalage** : l'ordinateur lance chaque mouvement sur tous les robots en parallèle et n'envoie le suivant qu'une fois tous les robots disponibles (ADR-002). | Un décalage constaté sur un mouvement **ne se retrouve pas cumulé** sur le mouvement suivant, du début à la fin d'une chorégraphie. | Analyse vidéo image par image ; journaux pour compléter, fiche EXP |
-| O3 | **Synchronisation des mouvements** : un même mouvement démarre au même instant sur tous les robots. | **Synchronisé à l'œil** (critère des tuteurs). Écart mesuré **meilleur** que la référence sans recalage (EXP-002), sans annoncer un écart plus fin qu'une image vidéo (limite de mesure). | Analyse vidéo image par image, fiche EXP |
+| O2 | **Départ commun et recalage** : chaque mouvement part, sur tous les robots concernés, à un instant fixé sur la musique et compté depuis une origine commune ; cet instant ne dépend pas de la fin réelle du mouvement précédent (ADR-006, qui remplace le rendez-vous de l'ADR-002). | Un décalage constaté sur un mouvement **ne se retrouve pas cumulé** sur le mouvement suivant, du début à la fin d'une chorégraphie. | Analyse vidéo ; journaux de l'ordinateur ; fiche EXP-004 |
+| O3 | **Synchronisation des mouvements** : un même mouvement démarre au même instant sur tous les robots. | **Synchronisé à l'œil** (critère des tuteurs), vérifié sur une vidéo en plan fixe. Écart chiffré à partir des journaux de l'ordinateur. La mesure de référence sans recalage prévue au départ n'a pas été faite (voir §6). | Journaux de l'ordinateur ; vidéo ; fiche EXP-004 |
 | O4 | **Chorégraphie** : enchaînement de figures tirées des mouvements disponibles [@S04, ch. 4 p. 15-16], décrit dans un format commun. | Au moins `[À DÉFINIR]` figures distinctes jouées sans intervention manuelle. | Démonstration, vidéo |
 | O5 | **Comportement collectif** : au moins une figure qui n'a de sens qu'à plusieurs (ex. vague, miroir, canon). | Figure identifiable par un observateur extérieur. | Vidéo, retour des tuteurs |
 | O6 | **Reproductibilité** : un tiers peut calibrer les robots, réinstaller et relancer la démonstration, à partir du seul rapport (20 à 50 pages, sans notre code) [@S28]. | Procédure testée par un membre n'ayant pas écrit le code. | `reproductibilite.md`, rapport |
@@ -72,7 +72,8 @@ a sa propre horloge [@S16, introduction].
 
 [FAIT] La mesure ne peut pas être plus fine que la durée d'une image de la vidéo (environ 33 ms à
 30 images par seconde, environ 17 ms à 60). Les écarts mesurés sont donc donnés **à une image près**.
-`[À VÉRIFIER : cadence de la caméra]`
+La vidéo en plan fixe du 14/12 (iPhone 17 Pro) est à 30 images par seconde après envoi (EXP-004) ; les
+chiffres de synchronisation viennent donc des journaux, et la vidéo sert à vérifier à l'œil.
 
 [HYPOTHÈSE] Les exemples de figures collectives de O5 s'inspirent de la famille « organisation
 spatiale » des comportements d'essaim [@S11, résumé]. Leur faisabilité dépend des déplacements
@@ -83,7 +84,7 @@ réels des robots, à tester.
 |---|---|---|
 | Indispensable (MVP) | O1, O2, O3 avec N = 3 (2 si les robots manquent) | Cœur de la problématique : sans communication ni synchronisation, pas de sujet. |
 | Visé | O4, O5, N > 2 | Rend la démonstration convaincante. |
-| Bonus | Calage sur le rythme de la musique (état de l'art §4) | Hors MVP. La vision par ordinateur est écartée (décision d'équipe du 2026-11-17). |
+| Bonus | Calage sur le rythme de la musique (état de l'art §4) | Réalisé : chaque mouvement part sur un temps de la musique (ADR-006). La vision par ordinateur est écartée du système (décision d'équipe du 2026-11-17). |
 
 ## 4. Périmètre
 
@@ -100,8 +101,9 @@ réels des robots, à tester.
 - Génération automatique de chorégraphies à partir de la musique ou du langage naturel (voir
   SwarmGPT [@S12], cité à titre de comparaison uniquement).
 - Grands essaims (dizaines de robots).
-- Vision par ordinateur (décision d'équipe du 2026-11-17) : la synchronisation est mesurée sans
-  traitement d'image automatique (vidéo analysée à la main et/ou journaux).
+- Vision par ordinateur dans le système (décision d'équipe du 2026-11-17) : les robots et l'ordinateur ne
+  s'en servent pas pour danser. Les écarts sont calculés à partir des journaux de l'ordinateur ; la vidéo du
+  14/12, filmée en plan fixe, nous a permis de mieux voir si les robots partaient ensemble (EXP-004).
 
 ## 5. Hypothèses de travail et contraintes
 | ID | Hypothèse / contrainte | Statut |
@@ -130,10 +132,18 @@ réels des robots, à tester.
    à la référence.
 4. Comparer chaque amélioration à cette référence, ce qui prouve l'apport du travail.
 
+**Ce qui a été fait (mise à jour du 2026-12-14).** Le rendez-vous de l'ADR-002 a été remplacé par un horaire
+absolu calé sur la musique (ADR-006). La mesure de référence « sans recalage » n'a pas été faite. Les
+expériences menées : EXP-001 (calibration), EXP-002 (latence et pertes au repos), EXP-003 (ordres perdus :
+hypothèses sur le firmware et cause réelle), EXP-004 (synchronisation pendant la chorégraphie complète :
+journaux et vidéo en plan fixe), EXP-005 (durée des mouvements). La comparaison avant / après porte sur
+les passages du 12/12 et du 14/12 (EXP-003, EXP-004).
+
 ## 7. Risques principaux
 | Risque | Impact | Parade envisagée |
 |---|---|---|
-| Un robot lent ou perdu du Wi-Fi retient tous les autres (recalage à chaque mouvement) | Moyen | Délai maximal par mouvement (ADR-002). |
+| Un robot lent ou perdu du Wi-Fi retient tous les autres (recalage à chaque mouvement) | Moyen | Écarté par l'ADR-006 : chaque robot a son propre fil d'envoi et chaque pas part à son instant. |
+| Batterie faible : le robot se fige ou redémarre en plein mouvement (constaté sur le vert, EXP-003) | Élevé | Batteries chargées avant chaque passage ; relever leur tension `[À FAIRE]`. |
 | Robots prêtés sans carte communicante | Élevé | Clarifier tôt avec les tuteurs (H2, H5) ; ADR sur le moyen de communication. |
 | Nombre de robots fonctionnels insuffisant | Élevé | Viser le MVP à 2 robots. |
 | Connexion Wi-Fi lente au démarrage (plusieurs secondes selon S03) | Moyen | Mesurer ce délai en EXP ; ne pas lancer la chorégraphie avant que tous les robots soient prêts [@S03, §6.8]. |

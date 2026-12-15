@@ -1,7 +1,7 @@
 # Gestion de projet
 
-> **Statut** : brouillon v0.5 — à valider par l'équipe
-> **Dernière mise à jour** : 2026-11-27
+> **Statut** : v1.0 — plan rédigé en novembre (§1 à §9, conservé tel quel), bilan ajouté au §10
+> **Dernière mise à jour** : 2026-12-14
 > **Légende** : `[FAIT]` vérifié et sourcé · `[HYPOTHÈSE]` raisonnement non vérifié · `[À VÉRIFIER]` plausible mais non confirmé
 > **Citations** : `[@ID, localisation]`, clés définies dans `docs/sources.bib`
 >
@@ -134,3 +134,44 @@ Les risques techniques sont dans `02-probleme-objectifs.md` §7. Risques supplé
 | État de l'art : tableaux hardware / software (prix, taille, disponibilité…) | `04-choix-techniques/tableaux-comparatifs.md` | Rédigés avec sources ; **valeurs à revérifier** ; certaines cases à renseigner |
 | Schéma système (éléments + interconnexions) | `04-choix-techniques/schema-systeme.md` | Rédigé (v0.1), à valider |
 | Formations spécifiques | Les skill books (S04, S05, *Skillbook Arduino – Prise en main*) | Réglé le 18/11 |
+
+## 10. Bilan : prévu contre réalisé (2026-12-14)
+
+Le plan des §3 à §6 est conservé tel qu'il a été écrit en novembre. Ce tableau dit ce qui s'est réellement
+passé. Dates tirées de l'historique git et des fiches EXP.
+
+| ID | Macro-tâche | Prévu | Réalisé | Écart |
+|---|---|---|---|---|
+| M0 | Cadrage | S1 | Fait en S1 (réponses des tuteurs du 17/11, inventaire du 22/11) | — |
+| M1 | Calibration (POC 1) | Fin S2 (29/11) | PINK A, ORANGE A et FLUO GREEN B calibrés du 06 au 09/12, avec réserves ; YELLOW A non calibré (EXP-001) | Environ 10 jours de retard ; 3 robots sur 4 |
+| M2 | Wi-Fi (POC 2) + EXP-003 | S2 | Un robot piloté en Wi-Fi le 07/12 (CLI) ; ORANGE A connecté le 09/12 ; hypothèses de S06 traitées dans EXP-003 | En retard, fait |
+| M3 | Mesure de référence (EXP-002) | S2 | **Non faite** sous cette forme ; EXP-002 mesure la latence et les pertes au repos (14/12) | Remplacée |
+| M4 | Choix techniques | S1-S2 | ADR-001 à ADR-005 le 17/11 ; ADR-006 le 14/12 | — |
+| M5 | Envoi parallèle et recalage (POC 3) | S4 lun-mar | 3 robots ensemble le 12/12 ; le recalage de l'ADR-002 remplacé par l'horaire absolu (ADR-006) | Méthode changée |
+| M6 | Format de chorégraphie (POC 4) | S4 | `choregraphie.csv` et `choregraphie.py` (vérification, mode à blanc) le 12/12 | — |
+| M7 | Mesure avec départ commun (EXP-004) | S4 mar-mer | Passage complet du 14/12 : journaux + vidéo en plan fixe | Fait le jour de l'envoi |
+| M8 | Chorégraphie finale (O4, O5) | S4 | 118 s, 5 morceaux, canon, miroir, vague ; jouée le 14/12 | — |
+| M9 | Vidéo de secours | Jeu 10/12 | Vidéo en plan fixe du 14/12 (iPhone 17 Pro) | En retard |
+| M10 | Rapport | S4 jeu-sam | `[À COMPLÉTER : état au moment de l'envoi]` | — |
+| M11 | Slides | S4 jeu-sam | Deck de 20 slides, mis à jour le 14/12 ; répétition chronométrée `[À COMPLÉTER]` | — |
+| M12 | Archive et reproductibilité | S4 jeu-ven | README, `reproductibilite.md`, `06-validation-resultats.md` mis à jour le 14/12 ; archive `[À COMPLÉTER]` | En retard |
+| M13 | Envoi | Lun 14/12, 12 h 30 | `[À COMPLÉTER]` | — |
+
+**Jalons.** J0 (22/11) atteint en partie : inventaire fait, aucun robot calibré. J1 (29/11) manqué :
+calibration et Wi-Fi faits début décembre. J3, **gel du code le 10/12, non respecté** : la chorégraphie
+(12-13/12) et le firmware v2 (14/12) ont changé après. J5 : voir M13.
+
+**Ce qui a fait glisser le planning** :
+
+- La calibration a pris plus de temps que prévu : mesure à l'équerre peu précise, à-coups des hanches,
+  câblage à vérifier servo par servo (EXP-001).
+- Des problèmes d'environnement : câble de charge seule, proxy de l'ordinateur, module Wi-Fi à
+  réinstaller, option « Maximiser la compatibilité » du partage de connexion (EXP-001).
+- Un robot qui se figeait (batterie faible), pris d'abord pour un problème de firmware (EXP-003).
+- Les robots étaient chez chacune : les essais à trois robots n'ont commencé que le 12/12.
+
+**Ce qui a marché dans l'organisation** : un robot par personne pour la calibration ; les fiches EXP et
+ADR tenues au fil de l'eau, qui ont permis de réécrire vite l'histoire réelle (ordres perdus, horaire
+absolu) ; la répartition entre la chorégraphie et la musique (Aïda), le firmware (Rachel), les robots
+(chacune le sien).
+

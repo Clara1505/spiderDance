@@ -1,7 +1,7 @@
 # ADR-002 — Architecture centralisée et mécanisme de départ commun
 
 **Date** : 2026-11-17
-**Statut** : Proposé (choix confirmé avec les tuteurs le 2026-11-17 ; à valider par l'équipe)
+**Statut** : Remplacé en partie par l'ADR-006 (2026-12-14). L'architecture centralisée est conservée ; le rendez-vous « attendre que tous les robots soient disponibles » est remplacé par un horaire absolu calé sur la musique.
 **Citations** : `[@ID, localisation]`, clés définies dans `docs/sources.bib`
 **Légende** : `[FAIT]` vérifié et sourcé · `[HYPOTHÈSE]` raisonnement non vérifié · `[À VÉRIFIER]` plausible mais non confirmé
 
@@ -46,6 +46,8 @@ démarrent un mouvement ensemble**.
 | **D. Décentralisée** | Les robots se synchronisent entre eux (type lucioles) | Colle à « robotique distribuée » | Complexe ; hors délai ; contraire à la décision centralisée | [@S20] |
 
 ## Décision
+
+> **Remplacée par l'ADR-006.** L'hypothèse « disponible = répond à `/api/health` » s'est révélée fausse avec le firmware d'origine (EXP-003). La décision ci-dessous est conservée pour l'historique.
 
 **Option A+ : architecture centralisée, ordres envoyés par l'ordinateur à tous les robots via l'API
 HTTP existante, avec un recalage avant chaque mouvement.**

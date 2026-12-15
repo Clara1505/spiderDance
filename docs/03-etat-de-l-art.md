@@ -1,7 +1,7 @@
 # 03 — État de l'art
 
-> **Statut** : brouillon v0.4 — à valider par l'équipe
-> **Dernière mise à jour** : 2026-11-17
+> **Statut** : v1.0 — rédigé en novembre, annoté le 2026-12-14 avec ce que les essais ont montré
+> **Dernière mise à jour** : 2026-12-14
 > **Légende** : `[FAIT]` vérifié et sourcé · `[HYPOTHÈSE]` raisonnement non vérifié · `[À VÉRIFIER]` plausible mais non confirmé
 > **Citations** : `[@ID, localisation]`, clés définies dans `docs/sources.bib`
 >
@@ -45,7 +45,8 @@
   araignée à l'autre ; les valeurs sont inscrites sur le couvercle de la boîte [@S05, ex. 3 p. 22].
 - [FAIT] La carte mère d'origine n'est plus produite. L'an dernier, elle a été remplacée par une
   Arduino Nano, un shield DFR0012 et des modules d'alimentation séparés [@S03, §2.1 et §2.4].
-  `[À VÉRIFIER : version de nos robots]`
+  Nos robots : carte mère d'origine, avec une Arduino Nano RP2040 Connect à la place de la Nano
+  (inventaire du 2026-11-22, `docs/reproductibilite.md`).
 
 ### 2.2 Architecture du code officiel `spider_sealk`
 [FAIT] Le code est organisé en couches, de la plus haute à la plus basse [@S04, §2.1 p. 9-11] :
@@ -79,8 +80,8 @@ identifiant `SPIDER_ID` [@S04, ch. 3 p. 14].
 ### 2.5 Limites de la plateforme pour notre sujet
 | Limite | Source | Conséquence pour SpiderDance |
 |---|---|---|
-| La séquence est écrite dans `Trajectory::setup()` et jouée au démarrage | [@S04, §2.1 p. 10] | Pas de déclenchement extérieur : le départ commun est à construire. |
-| L'Arduino est séquentielle ; la simultanéité des pattes est une illusion | [@S05, ch. 1 p. 7] | Un robot occupé à bouger ne peut pas faire autre chose en même temps. `[HYPOTHÈSE : à confirmer sur la réception de messages]` |
+| La séquence est écrite dans `Trajectory::setup()` et jouée au démarrage | [@S04, §2.1 p. 10] | Pas de déclenchement extérieur : le départ commun est à construire (fait : horaire absolu piloté par l'ordinateur, ADR-006). |
+| L'Arduino est séquentielle ; la simultanéité des pattes est une illusion | [@S05, ch. 1 p. 7] | Un robot occupé à bouger ne peut pas faire autre chose en même temps. Confirmé pour la réception des messages, puis corrigé dans notre firmware (EXP-003). |
 | Arrivée des pattes estimée en boucle ouverte, sans capteur | [@S04, §2.1 p. 10] | Aucun robot ne sait où il en est réellement : pas de retour pour corriger un retard. |
 | Aucun moyen de communication à distance dans la version de référence | [@S03, §3.4] | Un changement de carte ou un module est nécessaire (voir §7). |
 | Synchronisation des pattes d'**un** robot seulement | [@S04, §2.1 p. 10] | La coordination **entre** robots est entièrement à construire. |
@@ -124,9 +125,9 @@ identifiant `SPIDER_ID` [@S04, ch. 3 p. 14].
 | [FAIT] Le robot répond à la requête HTTP **avant** d'exécuter l'ordre | [@S06, wifi.cpp l. 115-123 ; spider_SEALK.ino l. 123] | La réponse ne prouve pas que le mouvement a commencé. |
 | [FAIT] Le superviseur envoie l'ordre à chaque robot indépendamment, par un fil d'exécution et une file par robot | [@S07, app.py l. 35-141 et 181-203] | **Pas de départ synchronisé** : c'est le cœur de notre sujet. |
 | [FAIT] Une « JPO DANCE DEMO » décale deux araignées dans le temps par des pauses `deep_sleep` différentes, jouées depuis l'allumage | [@S06, trajectory.cpp l. 94-158] | Première tentative de chorégraphie à plusieurs, **sans communication**. |
-| [HYPOTHÈSE] `deep_sleep` n'a aucun effet : aucun cas ne le traite dans `Body::process` | [@S06, body.h l. 59-129] | Le décalage de la démo JPO ne fonctionnerait pas comme prévu. |
+| [HYPOTHÈSE] `deep_sleep` n'a aucun effet : aucun cas ne le traite dans `Body::process` | [@S06, body.h l. 59-129] | Le décalage de la démo JPO ne fonctionnerait pas comme prévu. Confirmé à la lecture, non testé (EXP-003). |
 | [HYPOTHÈSE] Après l'ordre `DONE`, toute la trajectoire accumulée serait rejouée : le compteur de lecture est remis à zéro, mais pas la longueur | [@S06, spider_SEALK.ino l. 116-131 ; trajectory.h l. 45-47] | Comportement à éviter dans notre conception. |
-| [HYPOTHÈSE] Au-delà de 60 ordres cumulés, les nouveaux seraient ignorés sans erreur | [@S06, trajectory.h l. 81-83] | Idem. |
+| [HYPOTHÈSE] Au-delà de 60 ordres cumulés, les nouveaux seraient ignorés sans erreur | [@S06, trajectory.h l. 81-83] | Idem. Confirmé à la lecture, corrigé par `Trajectory::clear()` (EXP-003). |
 
 ### 3.3 Limites déclarées par l'équipe précédente
 - [FAIT] Le fonctionnement avec plusieurs robots physiques connectés en même temps reste à préciser
@@ -204,7 +205,7 @@ identifiant `SPIDER_ID` [@S04, ch. 3 p. 14].
 | T2 | Bibliothèque de primitives paramétrées, enchaînées et associées à la musique | [@S17 ; @S15, résumé] | Les primitives existent [@S04, ch. 4 p. 15-16]. `[HYPOTHÈSE]` Une chorégraphie devient un enchaînement horodaté de primitives. | **Fort** |
 | T3 | Correction du décalage : identification hors ligne, puis correction en ligne | [@S17 ; @S15, résumé] | Aucun retour de position [@S04, §2.1 p. 10]. `[HYPOTHÈSE]` Mesurer la durée réelle de chaque primitive sur chaque robot (fiche EXP), compenser, et prévoir des points de resynchronisation. | **Fort** |
 | T4 | Vérification de faisabilité avant exécution, puis simulation | [@S17] | `[HYPOTHÈSE]` Vérifier chaque chorégraphie avant téléversement : plages min/max des servomoteurs [@S05, ex. 3 p. 22], taille maximale de la trajectoire. Pas de simulateur connu. | Moyen |
-| T5 | Calage sur le rythme de la musique par extraction des battements | [@S17] | Bonus, hors MVP. | Bonus |
+| T5 | Calage sur le rythme de la musique par extraction des battements | [@S17] | Bonus, hors MVP. Réalisé autrement : pas d'extraction automatique, mais un mix au tempo connu et une carte des 232 temps (ADR-006). | Bonus (fait) |
 | T6 | Planification sans collision par optimisation | [@S17] | Peu de robots, lents, au sol : un placement prévu à l'avance suffit. | Faible |
 
 **Différence majeure** : les drones cités connaissent leur position mesurée en permanence
@@ -237,7 +238,8 @@ obtenir des comportements collectifs robustes et capables de passer à l'échell
 | Adéquation avec l'énoncé (« distributed robotics ») | `[HYPOTHÈSE]` Partielle | `[HYPOTHÈSE]` Forte |
 
 [FAIT] **Décision (ADR-002)** : architecture **centralisée**, acceptée par les tuteurs le 2026-11-17, avec
-envoi parallèle des ordres et recalage avant chaque mouvement. [HYPOTHÈSE] Une **architecture hybride**,
+envoi parallèle des ordres et recalage avant chaque mouvement. Le recalage a ensuite été remplacé par un
+horaire absolu calé sur la musique (ADR-006), l'architecture centralisée restant la même. [HYPOTHÈSE] Une **architecture hybride**,
 inspirée de T1 (un poste diffuse la chorégraphie et le signal de départ, puis chaque robot l'exécute seul),
 reste une piste d'amélioration si la mesure le justifie.
 
@@ -310,6 +312,10 @@ une fois serait un avantage ; la solution HTTP de l'an dernier s'adresse aux rob
 
 > **Décision d'équipe (2026-11-17)** : pas de vision par ordinateur. Les marqueurs ArUco étudiés dans
 > la version précédente de ce document [@S26] ne sont pas retenus.
+>
+> **Ce qui a été fait (2026-12-14)** : les écarts sont calculés à partir des journaux horodatés de
+> l'ordinateur (avec notre firmware, le robot répond dès qu'il reçoit l'ordre) ; la vidéo filmée en plan
+> fixe a permis de mieux voir si les robots partaient ensemble (EXP-004, ADR-004).
 
 [HYPOTHÈSE] Deux moyens de mesure restent possibles, à valider en EXP-002 :
 - **Vidéo analysée à la main** : filmer les robots ensemble, repérer image par image l'instant de
@@ -337,11 +343,11 @@ Le code SEALK repose, lui, sur la cinématique inverse et une file d'ordres [@S0
 
 | Question | Ce que dit l'état de l'art | Décision pour le projet |
 |---|---|---|
-| Q1 Architecture | Centralisé et décentralisé coexistent [@S19] ; le superviseur de l'an dernier est centralisé, sans départ commun [@S07, app.py l. 181-203] | Centralisé, envoi parallèle, recalage à chaque mouvement (ADR-002) ; hybride (T1) gardé comme piste |
-| Q2 Temps commun | Dérive inévitable [@S16] ; départ diffusé [@S27], NTP [@S22], lucioles [@S20] | Recalage avant chaque mouvement : le rendez-vous est donné par l'ordinateur (ADR-002) |
+| Q1 Architecture | Centralisé et décentralisé coexistent [@S19] ; le superviseur de l'an dernier est centralisé, sans départ commun [@S07, app.py l. 181-203] | Centralisé, envoi parallèle, un fil par robot (ADR-002, ADR-006) ; hybride (T1) gardé comme piste |
+| Q2 Temps commun | Dérive inévitable [@S16] ; départ diffusé [@S27], NTP [@S22], lucioles [@S20] | Une seule horloge, celle de l'ordinateur : chaque pas part à un instant fixé sur la musique (ADR-006, qui remplace le rendez-vous de l'ADR-002) |
 | Q3 Communication | Pas de communication sur la version de référence [@S03, §3.4] ; plusieurs options (§7) | Wi-Fi + HTTP existant, avec corrections de l'API (ADR-003) |
-| Q4 Chorégraphie | Séquences de primitives [@S17 ; @S15] ; primitives SEALK existantes [@S04, ch. 4] | Fichier d'étapes de primitives (T2), vérifié avant exécution (T4) ; mode à blanc (ADR-005) |
-| Q5 Mesure | Aucune mesure l'an dernier [@S03, §6.8] | Vidéo analysée image par image, journaux en complément ; EXP-002 puis EXP-004 ; pas de vision par ordinateur (ADR-004) |
+| Q4 Chorégraphie | Séquences de primitives [@S17 ; @S15] ; primitives SEALK existantes [@S04, ch. 4] | Fichier CSV de primitives posées sur les temps de la musique (T2, T5), vérifié avant exécution avec les durées mesurées (T3, T4) ; mode à blanc (ADR-005) |
+| Q5 Mesure | Aucune mesure l'an dernier [@S03, §6.8] | Journaux horodatés pour les chiffres, vidéo en plan fixe pour vérifier à l'œil (EXP-004, ADR-004) ; pas de vision par ordinateur dans le système |
 
 **Positionnement** : le projet ne cherche pas à dépasser l'état de l'art des drones. Son apport
 attendu est de **transposer** des techniques éprouvées (trajectoire stockée à bord et départ
